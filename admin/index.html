@@ -155,7 +155,7 @@ const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w
 const DEF={name:'Golden Era BD',tagline:'',logo:'',waIcon:'',ogImage:'',favicon:'',brandColor:'#1E3A8A',heroEyebrow:'',heroTitle:'',heroSub:'',heroBtn:'',perks:[],marquee:[],about:'',policies:[],copyright:'© {year} Rafid Ahammed. সর্বস্বত্ব সংরক্ষিত।',orderEmail:'',emailjsService:'',emailjsTemplate:'',emailjsKey:'',contactEmail:'',phone:'',whatsapp:'',facebook:'',address:'',bkash:'',nagad:'',feeIn:60,feeOut:120,freeOver:0,adsOn:true};
 const ADEF=[{slot:'shop',on:true,key:'6c3cae0a7cb30d50b442c30612a69f60',w:320,h:50,src:'https://bauval.org/22/6c3cae0a7cb30d50b442c30612a69f60'},{slot:'how',on:true,key:'26b50f4e4930795e240ffdf00485ffe3',w:320,h:50,src:'https://bauval.org/22/26b50f4e4930795e240ffdf00485ffe3'}];
 const SLOTS={shop:['Ad 1','Under the product list'],how:['Ad 2','Under "How to order", above the footer']};
-const PAGES=[['dash','Dashboard'],['products','Products'],['cats','Categories'],['events','Event collections'],['ads','Ads'],['site','Website & footer'],['contact','Contact & orders'],['help','Help']];
+const PAGES=[['dash','Dashboard'],['products','Products'],['orders','Orders'],['cats','Categories'],['events','Event collections'],['ads','Ads'],['site','Website & footer'],['contact','Contact & orders'],['help','Help']];
 
 let CFG=null,S=null,SHA=null;
 const pending={},previews={};
@@ -243,6 +243,144 @@ function cleanData(){
   return JSON.parse(JSON.stringify({schema:2,shop:S.shop,categories:S.categories,events:S.events,products:S.products}),(k,v)=>v);
 }
 
+/* ---------- Firebase (orders) + product share pages ---------- */
+const FB_CFG={apiKey:"AIzaSyCZCw0vYVyHQL52JHrgI0rKcWIPOOSg_FY",authDomain:"golden-era-bd.firebaseapp.com",projectId:"golden-era-bd",storageBucket:"golden-era-bd.firebasestorage.app",messagingSenderId:"458693614599",appId:"1:458693614599:web:7391b64e627dbca8b9dea2"};
+const FB_URL='https://www.gstatic.com/firebasejs/10.12.2/';
+let fbP=null;
+function fbLoad(){
+  if(!fbP)fbP=Promise.all([import(FB_URL+'firebase-app.js'),import(FB_URL+'firebase-auth.js'),import(FB_URL+'firebase-firestore.js')]).then(([a,au,f])=>{const app=a.initializeApp(FB_CFG);return {au,f,auth:au.getAuth(app),db:f.getFirestore(app)}}).catch(e=>{fbP=null;throw e});
+  return fbP;
+}
+const slug=c=>String(c==null?'':c).trim().replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'');
+const pslug=p=>slug(p.code)||slug(p.id);
+const shareLink=p=>new URL('p/'+encodeURIComponent(pslug(p))+'/',new URL('../',location.href)).href;
+function sharePage(p,s){
+  const sh=S.shop,base=new URL('../',location.href).href,abs=x=>x?(/^https?:/.test(x)?x:base+x):'';
+  const e=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let first='';
+  p.variants.forEach(v=>v.imgs.forEach(m=>{if(!first&&m&&!isPh(m)&&!/^data:/.test(m))first=m}));
+  const img=abs(first||sh.ogImage||sh.logo||''),n=sh.name||'Golden Era BD';
+  const url=base+'p/'+encodeURIComponent(s)+'/',go='../../?p='+encodeURIComponent(s);
+  const title=p.name+' | '+n;
+  const desc=('মূল্য '+fmt(p.price)+(p.soldOut?' (স্টকে নেই)':'')+(p.desc?' — '+String(p.desc).replace(/\s+/g,' ').slice(0,140):'')).trim();
+  return ['<!doctype html>','<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+    '<title>'+e(title)+'</title>','<meta name="robots" content="noindex,follow">','<meta name="description" content="'+e(desc)+'">','<link rel="canonical" href="'+e(url)+'">',
+    '<meta property="og:type" content="website">','<meta property="og:site_name" content="'+e(n)+'">','<meta property="og:locale" content="bn_BD">',
+    '<meta property="og:title" content="'+e(title)+'">','<meta property="og:description" content="'+e(desc)+'">','<meta property="og:url" content="'+e(url)+'">',
+    img?'<meta property="og:image" content="'+e(img)+'">':'','<meta name="twitter:card" content="'+(img?'summary_large_image':'summary')+'">',
+    '<meta name="twitter:title" content="'+e(title)+'">','<meta name="twitter:description" content="'+e(desc)+'">',img?'<meta name="twitter:image" content="'+e(img)+'">':'',
+    '</head><body style="font-family:system-ui,sans-serif;text-align:center;padding:36px 16px;color:#0E1630">',
+    img?'<img src="'+e(img)+'" alt="" style="max-width:320px;width:100%;border-radius:14px">':'',
+    '<h1 style="font-size:22px;margin:14px 0 6px">'+e(p.name)+'</h1><p style="margin:0 0 14px">'+e(fmt(p.price))+'</p>',
+    '<p><a href="'+e(go)+'">পণ্যটি দেখুন ও অর্ডার করুন</a></p>',
+    '<script>location.replace('+JSON.stringify(go).replace(/</g,'\\u003c')+')<\/script>','</body></html>'].filter(Boolean).join('\n')+'\n';
+}
+async function shareEntries(treeSha){
+  const out=[],keep=new Set();
+  S.products.forEach(p=>{
+    if(p.visible===false)return;
+    const s=pslug(p);if(!s||keep.has(s.toLowerCase()))return;
+    keep.add(s.toLowerCase());
+    out.push({path:'p/'+s+'/index.html',mode:'100644',type:'blob',content:sharePage(p,s)});
+  });
+  try{
+    const full=await gh('/git/trees/'+treeSha+'?recursive=1');
+    (full.tree||[]).forEach(x=>{const m=/^p\/([^/]+)\/index\.html$/.exec(x.path);if(m&&x.type==='blob'&&!keep.has(m[1].toLowerCase()))out.push({path:x.path,mode:'100644',type:'blob',sha:null})});
+  }catch(_){}
+  return out;
+}
+function copyLink(id){
+  const p=prod(id);if(!p)return;
+  const u=shareLink(p);
+  const done=()=>toast(ui.dirty?'Link copied. It starts working after you press Save changes.':'Link copied.');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>window.prompt('Copy this link:',u));
+  else window.prompt('Copy this link:',u);
+}
+
+const OSTAT=[['pending','Pending'],['processing','Processing'],['shipment','Shipment'],['delivered','Delivered'],['cancelled','Cancelled']];
+const OR={user:undefined,list:null,busy:false,err:'',filter:'',q:''};
+let orInit=false;
+function fbErr(e){
+  const c=(e&&e.code)||'';
+  if(c==='permission-denied')return 'Permission denied. Publish the Firestore rules and sign in with the admin email written in them.';
+  if(/auth\/(invalid-credential|wrong-password|user-not-found|invalid-email)/.test(c))return 'Wrong email or password.';
+  if(c==='auth/too-many-requests')return 'Too many attempts. Wait a few minutes and try again.';
+  if(c==='auth/network-request-failed'||c==='unavailable')return 'Could not reach Firebase. Check your internet connection.';
+  return (e&&e.message)||'Something went wrong.';
+}
+async function ordersInit(){
+  if(orInit)return;orInit=true;
+  try{
+    const {au,auth}=await fbLoad();
+    au.onAuthStateChanged(auth,u=>{
+      OR.user=u||null;
+      if(u)loadOrders();
+      else{OR.list=null;OR.busy=false;if(ui.page==='orders')repage()}
+    });
+  }catch(e){orInit=false;OR.user=null;OR.err='Could not load Firebase. Check your internet connection.';if(ui.page==='orders')repage()}
+}
+async function loadOrders(){
+  OR.busy=true;OR.err='';if(ui.page==='orders')repage();
+  try{
+    const {f,db}=await fbLoad();
+    const snap=await f.getDocs(f.query(f.collection(db,'orders'),f.orderBy('createdMs','desc'),f.limit(300)));
+    const a=[];snap.forEach(d=>a.push(d.data()));OR.list=a;
+  }catch(e){OR.err=fbErr(e)}
+  OR.busy=false;if(ui.page==='orders')repage();
+}
+async function oLogin(){
+  const em=(($('#fo-email')||{}).value||'').trim(),pw=($('#fo-pass')||{}).value||'';
+  if(!em||!pw){OR.err='Enter the email and password.';repage();return}
+  OR.err='';OR.busy=true;repage();
+  try{const {au,auth}=await fbLoad();await au.signInWithEmailAndPassword(auth,em,pw)}
+  catch(e){OR.err=fbErr(e);OR.busy=false;repage()}
+}
+async function oLogout(){
+  try{const {au,auth}=await fbLoad();await au.signOut(auth)}catch(e){}
+}
+async function setOrderStatus(code,st){
+  const o=(OR.list||[]).find(x=>x.code===code);if(!o)return;
+  const prev=o.status;
+  try{
+    const {f,db}=await fbLoad();
+    const b=f.writeBatch(db);
+    b.update(f.doc(db,'orders',code),{status:st});
+    b.set(f.doc(db,'track',o.phone,'o',code),{code:o.code,phone:o.phone,status:st,total:o.total,n:(o.items||[]).reduce((a,i)=>a+(+i.qty||0),0),createdMs:o.createdMs},{merge:true});
+    await b.commit();
+    o.status=st;toast('Status changed to '+(OSTAT.find(x=>x[0]===st)||[0,st])[1]);
+  }catch(e){o.status=prev;toast(fbErr(e))}
+  if(ui.page==='orders')repage();
+}
+function orderRow(o){
+  const items=(o.items||[]).map(i=>esc(i.name)+(i.color?' ('+esc(i.color)+')':'')+(i.size?' · '+esc(i.size):'')+' × '+(+i.qty||0)+(i.code?' ['+esc(i.code)+']':'')).join('<br>');
+  const d=new Date(o.createdMs||0).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>#${esc(o.code)}</b><span class="hint">${esc(d)}</span></div>
+  <div style="margin-top:6px"><b>${esc(o.name)}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></div>
+  <div class="hint" style="margin-top:2px">${esc(o.addr)}</div>
+  <div style="margin-top:8px;font-size:14px">${items}</div>
+  <div style="margin-top:8px"><b>${fmt(o.total||0)}</b> <span class="hint">· ${esc(o.pay||'')}${o.note?' · Note: '+esc(o.note):''}</span></div>
+  <div class="fld" style="margin-top:10px"><label>Status</label><select class="in" data-ost="${esc(o.code)}">${OSTAT.map(([k,t])=>`<option value="${k}"${o.status===k?' selected':''}>${t}</option>`).join('')}</select></div></div>`;
+}
+function orderList(){
+  const q=OR.q.trim().toLowerCase();
+  const l=(OR.list||[]).filter(o=>(!OR.filter||o.status===OR.filter)&&(!q||(o.code+' '+o.phone+' '+o.name).toLowerCase().includes(q)));
+  if(!l.length)return `<div class="card" style="text-align:center;color:var(--mute)">${(OR.list||[]).length?'No orders match.':(OR.busy?'Loading…':'No orders yet. New orders appear here after customers confirm them.')}</div>`;
+  return l.map(orderRow).join('');
+}
+function pOrders(){
+  const head='<h2 style="font-size:22px;margin-top:16px">Orders</h2>';
+  if(OR.user===undefined)return head+`<div class="card">${OR.err?esc(OR.err):'Loading…'}</div>`;
+  if(!OR.user)return head+`<div class="card"><h2>Sign in</h2><p class="hint">Use the email and password you created in Firebase → Authentication. This is separate from your GitHub token.</p>
+  <div class="fld"><label for="fo-email">Email</label><input class="in" id="fo-email" type="email" autocomplete="username"></div>
+  <div class="fld"><label for="fo-pass">Password</label><input class="in" id="fo-pass" type="password" autocomplete="current-password"></div>
+  ${OR.err?`<div class="status err">${esc(OR.err)}</div>`:''}
+  <button class="btn pri full" style="margin-top:12px" data-act="o-login"${OR.busy?' disabled':''}>${OR.busy?'Signing in…':'Sign in'}</button></div>`;
+  const l=OR.list||[],cnt=k=>l.filter(o=>o.status===k).length;
+  return head+`<p class="hint">Signed in as ${esc(OR.user.email||'')}. Change a status here and customers see it when they track with their phone number.</p>
+  <div class="pbar"><input class="in" id="oq" type="search" placeholder="Search by phone, name or order number" value="${esc(OR.q)}"><select class="in" id="of"><option value="">All (${l.length})</option>${OSTAT.map(([k,t])=>`<option value="${k}"${OR.filter===k?' selected':''}>${t} (${cnt(k)})</option>`).join('')}</select><button class="btn" data-act="o-refresh"${OR.busy?' disabled':''}>${OR.busy?'Loading…':'Refresh'}</button><button class="btn" data-act="o-logout">Sign out</button></div>
+  ${OR.err?`<div class="status err">${esc(OR.err)}</div>`:''}<div id="olist">${orderList()}</div>`;
+}
+
 /* ---------- save: one commit with every changed file ---------- */
 function seoHtml(){
   const sh=S.shop,base=new URL('../',location.href).href,abs=p=>p?(/^https?:/.test(p)?p:base+p):'';
@@ -281,7 +419,11 @@ async function save(){
     setStatus('info','Saving shop data…');
     const sb=await gh('/git/blobs',{method:'POST',body:{content:JSON.stringify(cleanData(),null,2)+'\n',encoding:'utf-8'}});
     tree.push({path:'data/shop.json',mode:'100644',type:'blob',sha:sb.sha});
-    const t=await gh('/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree}});
+    setStatus('info','Updating product share links…');
+    let extra=[];try{extra=await shareEntries(commit.tree.sha)}catch(_){extra=[]}
+    let t;
+    try{t=await gh('/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree:tree.concat(extra)}})}
+    catch(e){if(!extra.length)throw e;t=await gh('/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree}})}
     const c=await gh('/git/commits',{method:'POST',body:{message:'Update shop from admin panel'+(files.length?' (+'+files.length+' files)':''),tree:t.sha,parents:[head]}});
     await gh('/git/refs/heads/'+br,{method:'PATCH',body:{sha:c.sha}});
     SHA=sb.sha;files.forEach(p=>delete pending[p]);
@@ -333,7 +475,7 @@ function render(){
   <main><div class="status ${ui.status?ui.status.t:''}" id="status"${ui.status?'':' hidden'}>${esc(ui.status?ui.status.m:'')}</div><div id="page">${pageHtml()}</div></main></div></div>`;
   paintBar();
 }
-const pageHtml=()=>({dash:pDash,products:pProducts,cats:pCats,events:pEvents,ads:pAds,site:pSite,contact:pContact,help:pHelp}[ui.page]||pDash)();
+const pageHtml=()=>({dash:pDash,products:pProducts,orders:pOrders,cats:pCats,events:pEvents,ads:pAds,site:pSite,contact:pContact,help:pHelp}[ui.page]||pDash)();
 function repage(){const p=$('#page');if(p)p.innerHTML=pageHtml()}
 
 /* ---------- pages ---------- */
@@ -357,7 +499,7 @@ function listHtml(){
     const i=S.products.indexOf(p),c=catOf(p.cat),s=c&&c.subs.find(x=>x.id===p.sub);
     const evs=p.events.map(id=>S.events.find(e=>e.id===id)).filter(Boolean);
     return `<div class="pi${p.visible===false?' hid':''}"><img src="${esc(pImg(p))}" alt=""><div class="pm"><b>${esc(p.name)}</b><small><span class="code">${esc(p.code||'no code')}</span> · ${esc(c?c.name:'No category')}${s?' › '+esc(s.name):''} · ${fmt(p.price)}${p.old>p.price?' <s>'+fmt(p.old)+'</s>':''}</small><div>${p.soldOut?'<span class="chip d">Sold out</span>':''}${p.visible===false?'<span class="chip w">Hidden</span>':''}${p.video?'<span class="chip">Video</span>':''}${evs.map(e=>`<span class="chip">${esc(e.name)}</span>`).join('')}</div></div>
-    <div class="acts">${filt?'':`<button class="btn sm" data-act="mv" data-id="${p.id}" data-d="-1" aria-label="Move up"${i===0?' disabled':''}>↑</button><button class="btn sm" data-act="mv" data-id="${p.id}" data-d="1" aria-label="Move down"${i===S.products.length-1?' disabled':''}>↓</button>`}<button class="btn sm pri" data-act="edit-p" data-id="${p.id}">Edit</button><button class="btn sm" data-act="dup-p" data-id="${p.id}">Duplicate</button><button class="btn sm bad" data-act="del-p" data-id="${p.id}">${ui.confirm==='p'+p.id?'Click again to delete':'Delete'}</button></div></div>`;
+    <div class="acts">${filt?'':`<button class="btn sm" data-act="mv" data-id="${p.id}" data-d="-1" aria-label="Move up"${i===0?' disabled':''}>↑</button><button class="btn sm" data-act="mv" data-id="${p.id}" data-d="1" aria-label="Move down"${i===S.products.length-1?' disabled':''}>↓</button>`}<button class="btn sm" data-act="copy-link" data-id="${p.id}">Copy link</button><button class="btn sm pri" data-act="edit-p" data-id="${p.id}">Edit</button><button class="btn sm" data-act="dup-p" data-id="${p.id}">Duplicate</button><button class="btn sm bad" data-act="del-p" data-id="${p.id}">${ui.confirm==='p'+p.id?'Click again to delete':'Delete'}</button></div></div>`;
   }).join('');
 }
 function pCats(){
@@ -524,7 +666,11 @@ document.addEventListener('click',async e=>{
     case 'logout':logout();break;
     case 'save':save();break;
     case 'discard':discard();break;
-    case 'page':ui.page=el.dataset.v;ui.confirm='';render();window.scrollTo({top:0});break;
+    case 'page':ui.page=el.dataset.v;ui.confirm='';render();window.scrollTo({top:0});if(ui.page==='orders')ordersInit();break;
+    case 'copy-link':copyLink(id);break;
+    case 'o-login':oLogin();break;
+    case 'o-logout':oLogout();break;
+    case 'o-refresh':loadOrders();break;
     case 'new-p':newProduct();break;
     case 'edit-p':ui.edit=id;renderDrawer();break;
     case 'dclose':ui.edit=null;renderDrawer();repage();break;
@@ -553,6 +699,9 @@ document.addEventListener('click',async e=>{
 });
 function onField(e){
   const el=e.target,ch=e.type==='change';
+  if(el.dataset.ost){if(ch)setOrderStatus(el.dataset.ost,el.value);return}
+  if(el.id==='oq'){OR.q=el.value;const l=$('#olist');if(l)l.innerHTML=orderList();return}
+  if(el.id==='of'){OR.filter=el.value;const l=$('#olist');if(l)l.innerHTML=orderList();return}
   if(el.id==='pq'){ui.q=el.value;const l=$('#plist');if(l)l.innerHTML=listHtml();return}
   if(el.id==='pf'){ui.fcat=el.value;const l=$('#plist');if(l)l.innerHTML=listHtml();return}
   if(el.dataset.p){
@@ -615,6 +764,7 @@ document.addEventListener('input',onField);
 document.addEventListener('change',onField);
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&ui.view==='login'&&e.target.matches('input'))login();
+  if(e.key==='Enter'&&e.target.id==='fo-pass')oLogin();
   if(e.key==='Escape'&&ui.edit){ui.edit=null;renderDrawer();repage()}
 });
 window.addEventListener('beforeunload',e=>{if(ui.dirty){e.preventDefault();e.returnValue=''}});
