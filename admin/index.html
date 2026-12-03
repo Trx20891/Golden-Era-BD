@@ -351,6 +351,21 @@ async function setOrderStatus(code,st){
   }catch(e){o.status=prev;toast(fbErr(e))}
   if(ui.page==='orders')repage();
 }
+async function deleteOrder(code){
+  const o=(OR.list||[]).find(x=>x.code===code);if(!o)return;
+  if(ui.confirm!=='o'+code){ui.confirm='o'+code;repage();return}
+  ui.confirm='';
+  try{
+    const {f,db}=await fbLoad();
+    const b=f.writeBatch(db);
+    b.delete(f.doc(db,'orders',code));
+    if(o.phone)b.delete(f.doc(db,'track',o.phone,'o',code));
+    await b.commit();
+    OR.list=(OR.list||[]).filter(x=>x.code!==code);
+    toast('Order deleted');
+  }catch(e){toast(fbErr(e))}
+  if(ui.page==='orders')repage();
+}
 function orderRow(o){
   const items=(o.items||[]).map(i=>esc(i.name)+(i.color?' ('+esc(i.color)+')':'')+(i.size?' · '+esc(i.size):'')+' × '+(+i.qty||0)+(i.code?' ['+esc(i.code)+']':'')).join('<br>');
   const d=new Date(o.createdMs||0).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -359,7 +374,8 @@ function orderRow(o){
   <div class="hint" style="margin-top:2px">${esc(o.addr)}</div>
   <div style="margin-top:8px;font-size:14px">${items}</div>
   <div style="margin-top:8px"><b>${fmt(o.total||0)}</b> <span class="hint">· ${esc(o.pay||'')}${o.note?' · Note: '+esc(o.note):''}</span></div>
-  <div class="fld" style="margin-top:10px"><label>Status</label><select class="in" data-ost="${esc(o.code)}">${OSTAT.map(([k,t])=>`<option value="${k}"${o.status===k?' selected':''}>${t}</option>`).join('')}</select></div></div>`;
+  <div class="fld" style="margin-top:10px"><label>Status</label><select class="in" data-ost="${esc(o.code)}">${OSTAT.map(([k,t])=>`<option value="${k}"${o.status===k?' selected':''}>${t}</option>`).join('')}</select></div>
+  <button class="btn bad full" style="margin-top:10px" data-act="o-del" data-id="${esc(o.code)}">${ui.confirm==='o'+o.code?'Tap again to delete this order':'Delete order'}</button></div>`;
 }
 function orderList(){
   const q=OR.q.trim().toLowerCase();
@@ -420,15 +436,16 @@ async function save(){
     const sb=await gh('/git/blobs',{method:'POST',body:{content:JSON.stringify(cleanData(),null,2)+'\n',encoding:'utf-8'}});
     tree.push({path:'data/shop.json',mode:'100644',type:'blob',sha:sb.sha});
     setStatus('info','Updating product share links…');
-    let extra=[];try{extra=await shareEntries(commit.tree.sha)}catch(_){extra=[]}
+    let extra=[],shareFail='';try{extra=await shareEntries(commit.tree.sha)}catch(e){extra=[];shareFail=e.message||'unknown error'}
     let t;
     try{t=await gh('/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree:tree.concat(extra)}})}
-    catch(e){if(!extra.length)throw e;t=await gh('/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree}})}
+    catch(e){if(!extra.length)throw e;shareFail=e.message||'unknown error';t=await gh('/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree}})}
     const c=await gh('/git/commits',{method:'POST',body:{message:'Update shop from admin panel'+(files.length?' (+'+files.length+' files)':''),tree:t.sha,parents:[head]}});
     await gh('/git/refs/heads/'+br,{method:'PATCH',body:{sha:c.sha}});
     SHA=sb.sha;files.forEach(p=>delete pending[p]);
     ui.dirty=false;ui.busy=false;render();
-    setStatus('ok','Saved. Your website will show the changes in 1–2 minutes.');
+    if(shareFail)setStatus('err','Saved, but product share links could NOT be updated ('+shareFail+'). Press Save changes again; if it repeats, send this message to your developer.');
+    else setStatus('ok','Saved. Your website will show the changes in 1–2 minutes. Product share links are updated.');
   }catch(e){ui.busy=false;paintBar();setStatus('err',errMsg(e))}
 }
 function paintBar(){
@@ -671,6 +688,7 @@ document.addEventListener('click',async e=>{
     case 'o-login':oLogin();break;
     case 'o-logout':oLogout();break;
     case 'o-refresh':loadOrders();break;
+    case 'o-del':deleteOrder(id);break;
     case 'new-p':newProduct();break;
     case 'edit-p':ui.edit=id;renderDrawer();break;
     case 'dclose':ui.edit=null;renderDrawer();repage();break;
