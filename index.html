@@ -443,7 +443,7 @@ function renderShell(){
   $('#app').innerHTML=`
   <header class="top"><div class="wrap bar">
     <a class="brand" href="./" data-act="home" aria-label="${esc(sh.name)}">${sh.logo?`<img src="${esc(sh.logo)}" alt="">`:`<span class="mk">${esc((sh.name||'R').trim().charAt(0).toUpperCase())}</span>`}<span class="nm">${esc(sh.name)}</span></a>
-    <div class="hnav"><button class="hl" data-act="goshop">পোশাক দেখুন</button><button class="hl trk" data-act="track">অর্ডার ট্র্যাক</button><button class="cartbtn" id="cartbtn" data-act="open-cart" aria-label="কার্ট দেখুন">${ICON.bag}<span>কার্ট</span><b class="cnt" id="cnt">০</b></button></div>
+    <div class="hnav"><button class="hl" data-act="goshop">পোশাক দেখুন</button><button class="cartbtn" id="cartbtn" data-act="open-cart" aria-label="কার্ট দেখুন">${ICON.bag}<span>কার্ট</span><b class="cnt" id="cnt">০</b></button></div>
   </div></header>
   ${marqueeHtml()}
   <section class="hero"><div class="wrap hero-in">
@@ -451,7 +451,7 @@ function renderShell(){
       ${sh.heroEyebrow?`<span class="eyebrow">${esc(sh.heroEyebrow)}</span>`:''}
       <h1>${esc(sh.heroTitle||sh.tagline||sh.name)}</h1>
       <p class="sub">${esc(sh.heroSub)}</p>
-      <div class="cta"><button class="btn pri" data-act="goshop">${esc(sh.heroBtn||'কেনাকাটা শুরু করুন')}</button>${waNum()?`<a class="btn ghost" href="${waLink('')}" target="_blank" rel="noopener">WhatsApp-এ জিজ্ঞাসা</a>`:''}</div>
+      <div class="cta"><button class="btn pri" data-act="goshop">${esc(sh.heroBtn||'কেনাকাটা শুরু করুন')}</button>${waNum()?`<a class="btn ghost" href="${waLink('')}" target="_blank" rel="noopener">WhatsApp-এ জিজ্ঞাসা</a>`:''}<button class="btn ghost" data-act="track">অর্ডার ট্র্যাক</button></div>
       <ul class="perks">${(sh.perks||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
     </div>
     <div class="hero-art">${hp.map(p=>`<button class="hi" data-act="open-p" data-id="${p.id}" aria-label="${esc(p.name)}"><img src="${esc(img0(p))}" alt="${esc(p.name)}"></button>`).join('')}</div>
