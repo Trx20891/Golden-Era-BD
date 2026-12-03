@@ -880,7 +880,7 @@ function copyText(t){
 }
 function shareProduct(){
   const p=prod(ui.p.pid);if(!p)return;
-  const u=shareUrl(p),data={title:p.name+' | '+(S.shop.name||'Golden Era BD'),text:p.name+' — '+money(p.price),url:u};
+  const u=shareUrl(p),data={url:u};
   trackEv('share',{method:'link',content_type:'product',item_id:String(p.code||p.id)});
   if(navigator.share){navigator.share(data).catch(()=>{});return}
   copyText(u).then(()=>toast('লিংক কপি হয়েছে'),()=>toast(u));
