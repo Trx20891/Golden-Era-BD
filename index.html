@@ -309,111 +309,100 @@ textarea.in{resize:vertical;min-height:86px}
 </style>
 <!--ADSTERRA-CSS-END-->
 <style id="lg-css">
-/* ===== Liquid Glass (শুধু html.lg থাকলে চালু; অ্যাডমিন থেকে অন/অফ) ===== */
-html.lg{--lg-fill:linear-gradient(135deg,rgba(255,255,255,.64) 0%,rgba(255,255,255,.26) 52%,rgba(255,255,255,.44) 100%);--lg-fill-s:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.42));--lg-brd:1px solid rgba(255,255,255,.72);--lg-edge:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.98),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.7),inset 0 0 16px rgba(255,255,255,.3);--lg-drop:0 8px 26px rgba(14,22,48,.10),0 1px 3px rgba(14,22,48,.08);--lg-amb:radial-gradient(60% 50% at 10% 6%,color-mix(in srgb,var(--brand) 34%,transparent),transparent 70%),radial-gradient(50% 45% at 92% 18%,color-mix(in srgb,var(--gold) 42%,transparent),transparent 70%),radial-gradient(55% 50% at 80% 88%,color-mix(in srgb,var(--brand) 26%,transparent),transparent 70%),radial-gradient(50% 45% at 8% 82%,color-mix(in srgb,var(--gold) 32%,transparent),transparent 70%)}
-html.lg body{background:#eef1f9}
-html.lg body::before{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;background:var(--lg-amb);animation:lgdrift 26s ease-in-out infinite alternate;will-change:transform}
-@keyframes lgdrift{from{transform:translate3d(-2%,-1%,0) rotate(0)}to{transform:translate3d(2%,2%,0) rotate(6deg) scale(1.06)}}
-/* সব গ্লাস পৃষ্ঠ */
-html.lg .cartbtn,html.lg .eyebrow,html.lg .btn,html.lg .tab,html.lg .chip,html.lg .srch,html.lg .tools select,html.lg .step,html.lg .card,html.lg .empty,html.lg .morebtn,html.lg .opt,html.lg .qty,html.lg .in,html.lg .pay label,html.lg .box,html.lg .stage,html.lg .row,html.lg .sum,html.lg .th,html.lg .note,html.lg .adbox,html.lg .subt,html.lg .hi{background:var(--lg-fill);border:var(--lg-brd);box-shadow:var(--lg-edge),var(--lg-drop)}
-html.lg .card{padding:8px 8px 10px;border-radius:24px;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s}
-html.lg .card .ph{border-radius:17px}
-@media(hover:hover){html.lg .card:hover{transform:translateY(-4px) scale(1.012)}}
-html.lg .card:active{transform:scale(.985)}
+/* ===== Liquid Glass v2 — হালকা ও স্মুথ (html.lg থাকলেই চালু; অ্যাডমিন থেকে অন/অফ) ===== */
+html.lg{--lg-fill:linear-gradient(145deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.18) 42%,rgba(255,255,255,.1) 62%,rgba(255,255,255,.4) 100%);--lg-fill-s:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.5));--lg-brd:1px solid rgba(255,255,255,.6);--lg-edge:inset 0 1.5px 1px rgba(255,255,255,.98),inset 1.5px 0 1px rgba(255,255,255,.55),inset 0 -1.5px 1px rgba(255,255,255,.5),inset 0 0 22px rgba(255,255,255,.2);--lg-drop:0 12px 28px -10px rgba(30,40,90,.28),0 1px 2px rgba(30,40,90,.12);-webkit-tap-highlight-color:transparent}
+html.lg body{background:#e9eefb}
+html.lg body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);background:radial-gradient(55% 38% at 6% 3%,color-mix(in srgb,var(--brand) 58%,transparent),transparent 72%),radial-gradient(45% 34% at 96% 12%,color-mix(in srgb,var(--gold) 68%,transparent),transparent 72%),radial-gradient(40% 30% at 92% 58%,rgba(255,110,180,.34),transparent 72%),radial-gradient(48% 36% at 4% 66%,rgba(60,200,255,.38),transparent 72%),radial-gradient(60% 34% at 72% 100%,color-mix(in srgb,var(--brand) 44%,transparent),transparent 72%),radial-gradient(45% 30% at 18% 100%,color-mix(in srgb,var(--gold) 52%,transparent),transparent 72%)}
+html.lg .ov{background:#e9eefb}
+html.lg .ov::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 38% at 6% 3%,color-mix(in srgb,var(--brand) 50%,transparent),transparent 72%),radial-gradient(45% 34% at 96% 12%,color-mix(in srgb,var(--gold) 60%,transparent),transparent 72%),radial-gradient(48% 36% at 4% 80%,rgba(60,200,255,.34),transparent 72%),radial-gradient(60% 34% at 80% 100%,color-mix(in srgb,var(--brand) 40%,transparent),transparent 72%)}
+html.lg .sheet,html.lg .sheet.pd{position:relative;background:none}
+/* গ্লাস পৃষ্ঠ (ব্লার ছাড়া, তাই লাগে না) */
+html.lg .cartbtn,html.lg .eyebrow,html.lg .btn,html.lg .tab,html.lg .chip,html.lg .srch,html.lg .tools select,html.lg .step,html.lg .card,html.lg .empty,html.lg .morebtn,html.lg .opt,html.lg .qty,html.lg .box,html.lg .stage,html.lg .row,html.lg .sum,html.lg .th,html.lg .note,html.lg .adbox,html.lg .subt,html.lg .hi,html.lg .pay label{background:var(--lg-fill);border:var(--lg-brd);box-shadow:var(--lg-edge),var(--lg-drop)}
+html.lg .in{background:var(--lg-fill-s);border:var(--lg-brd);box-shadow:var(--lg-edge)}
+html.lg .srch,html.lg .tools select{background:var(--lg-fill-s)}
+html.lg .srch input{background:none}
+html.lg .in:focus,html.lg .srch:focus-within{background:#fff;box-shadow:var(--lg-edge),0 0 0 3px color-mix(in srgb,var(--brand) 24%,transparent)}
+html.lg .card{padding:8px 8px 10px;border-radius:24px}
+html.lg .card .ph{border-radius:17px;animation:none;background:rgba(255,255,255,.5)}
+html.lg .step,html.lg .box,html.lg .note,html.lg .sum,html.lg .row,html.lg .stage,html.lg .empty{border-radius:20px}
 html.lg .step{border-radius:22px}
-html.lg .box,html.lg .note,html.lg .sum,html.lg .row,html.lg .stage,html.lg .empty{border-radius:20px}
 html.lg .row{padding:10px;margin:10px 0}
 html.lg .sum{padding:12px 14px}
-html.lg .note{background:linear-gradient(135deg,rgba(255,244,214,.78),rgba(255,244,214,.4))}
-html.lg .note.bad{background:linear-gradient(135deg,rgba(253,236,232,.82),rgba(253,236,232,.4))}
+html.lg .note{background:linear-gradient(145deg,rgba(255,244,214,.86),rgba(255,244,214,.42))}
+html.lg .note.bad{background:linear-gradient(145deg,rgba(253,236,232,.9),rgba(253,236,232,.45))}
 html.lg .subt{border-left:var(--lg-brd);border-radius:999px;padding:6px 16px;display:inline-block}
-html.lg .in,html.lg .srch,html.lg .tools select{background:var(--lg-fill-s)}
-html.lg .in:focus,html.lg .srch:focus-within{background:rgba(255,255,255,.85);box-shadow:var(--lg-edge),0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
-html.lg .srch input{background:none}
-html.lg .btn,html.lg .tab,html.lg .chip,html.lg .morebtn,html.lg .opt,html.lg .cartbtn{transition:transform .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s,background .25s,color .25s}
-html.lg .btn:hover,html.lg .morebtn:hover,html.lg .tab:hover,html.lg .chip:hover,html.lg .opt:hover{transform:translateY(-2px) scale(1.03)}
-html.lg .btn:active,html.lg .tab:active,html.lg .chip:active,html.lg .opt:active,html.lg .cartbtn:active{transform:scale(.95)}
-html.lg .btn.ghost{border:var(--lg-brd)}
-html.lg .pay label:has(input:checked){background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 22%,#fff),rgba(255,255,255,.45));border-color:color-mix(in srgb,var(--brand) 55%,#fff)}
-/* ব্র্যান্ড রঙের টিন্টেড গ্লাস */
-html.lg .btn.pri,html.lg .tab.on,html.lg .opt.on,html.lg .cnt,html.lg .step i,html.lg .morebtn:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 88%,#fff 12%),color-mix(in srgb,var(--brand) 62%,transparent));border:1px solid rgba(255,255,255,.55);color:var(--brand-ink);box-shadow:var(--lg-edge),0 8px 22px color-mix(in srgb,var(--brand) 34%,transparent)}
+html.lg .pay label:has(input:checked){background:linear-gradient(145deg,color-mix(in srgb,var(--brand) 26%,#fff),rgba(255,255,255,.5));border-color:color-mix(in srgb,var(--brand) 55%,#fff)}
+/* ব্র্যান্ড-টিন্টেড গ্লাস */
+html.lg .btn.pri,html.lg .tab.on,html.lg .opt.on,html.lg .cnt,html.lg .step i,html.lg .morebtn:hover{background:linear-gradient(145deg,color-mix(in srgb,var(--brand) 92%,#fff 8%),color-mix(in srgb,var(--brand) 66%,transparent));border:1px solid rgba(255,255,255,.5);color:var(--brand-ink);box-shadow:var(--lg-edge),0 10px 22px -8px color-mix(in srgb,var(--brand) 60%,transparent)}
 html.lg .tab.on{color:#fff}
-html.lg .chip.on{background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 86%,transparent),color-mix(in srgb,var(--ink) 60%,transparent));border:1px solid rgba(255,255,255,.4);color:#fff}
-html.lg .btn.pri,html.lg .btn.wa,html.lg .wa{text-shadow:0 1px 1px rgba(0,0,0,.18)}
-html.lg .btn.wa,html.lg .wa{background:linear-gradient(135deg,rgba(40,190,100,.92),rgba(31,168,85,.6));border:1px solid rgba(255,255,255,.6);box-shadow:var(--lg-edge),0 10px 26px rgba(15,138,95,.35)}
 html.lg .tab{border:var(--lg-brd);color:var(--brand)}
 html.lg .morebtn{color:var(--brand)}
+html.lg .chip.on{background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 88%,transparent),color-mix(in srgb,var(--ink) 62%,transparent));border:1px solid rgba(255,255,255,.4);color:#fff}
+html.lg .btn.wa,html.lg .wa{background:linear-gradient(145deg,rgba(45,200,105,.95),rgba(31,168,85,.65));border:1px solid rgba(255,255,255,.55);box-shadow:var(--lg-edge),0 12px 24px -8px rgba(15,138,95,.55)}
+html.lg .btn.ghost{border:var(--lg-brd)}
 html.lg .cnt{border-radius:999px}
-/* হেডার */
-html.lg .top{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.3));-webkit-backdrop-filter:blur(22px) saturate(1.9) brightness(1.04);backdrop-filter:blur(22px) saturate(1.9) brightness(1.04);border-bottom:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 8px 30px rgba(14,22,48,.10)}
-html.lg .hl:hover{background:rgba(255,255,255,.55);box-shadow:var(--lg-edge)}
-html.lg .cartbtn{-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}
-/* মার্কি */
-html.lg .mq{background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 86%,transparent),color-mix(in srgb,var(--brand) 62%,transparent),color-mix(in srgb,var(--brand) 86%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.18)}
-/* হিরো ফটো ফ্রেম */
-html.lg .hi{border:5px solid rgba(255,255,255,.6);border-radius:24px;background-clip:padding-box}
+/* হেডার: একমাত্র বড় ব্লার */
+html.lg .top{background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.34));-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px -12px rgba(30,40,90,.3);transform:translateZ(0)}
+html.lg .hl:hover{background:rgba(255,255,255,.55)}
+html.lg .mq{background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 90%,transparent),color-mix(in srgb,var(--brand) 66%,transparent),color-mix(in srgb,var(--brand) 90%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.2)}
+html.lg .mq-track{will-change:transform}
+html.lg .hi{border:5px solid rgba(255,255,255,.62);border-radius:24px;background-clip:padding-box}
 html.lg .hi img{border-radius:18px}
-/* ইভেন্ট কার্ড */
-html.lg .ev{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 82%,transparent),color-mix(in srgb,var(--c) 38%,transparent));border:var(--lg-brd);box-shadow:var(--lg-edge),0 12px 28px color-mix(in srgb,var(--c) 30%,transparent);border-radius:22px}
-html.lg .ev::after{background:radial-gradient(closest-side,rgba(255,255,255,.4),rgba(255,255,255,0))}
+html.lg .ev{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 86%,transparent),color-mix(in srgb,var(--c) 40%,transparent));border:var(--lg-brd);box-shadow:var(--lg-edge),0 14px 26px -12px color-mix(in srgb,var(--c) 70%,transparent);border-radius:22px}
+html.lg .ev::after{background:radial-gradient(closest-side,rgba(255,255,255,.42),rgba(255,255,255,0))}
 html.lg .ev.on{outline:2px solid #fff;outline-offset:2px}
-/* হাউ-সেকশন, ক্যাটবার */
 html.lg .how{background:transparent}
-html.lg .catbar{background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 84%,transparent),color-mix(in srgb,var(--ink) 58%,transparent));border:1px solid rgba(255,255,255,.4);box-shadow:var(--lg-edge),0 10px 26px rgba(14,22,48,.2);border-radius:22px}
-/* ফুটার */
-html.lg .foot{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 80%,transparent),color-mix(in srgb,var(--ink) 94%,transparent));-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border-top:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-/* ওভারলে / পণ্য / কার্ট / চেকআউট */
-html.lg .ov{background:#eef1f9 var(--lg-amb)}
-html.lg .sheet,html.lg .sheet.pd{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7)}
-html.lg .x,html.lg .ar{background:var(--lg-fill-s);border:var(--lg-brd);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);box-shadow:var(--lg-edge),var(--lg-drop)}
-html.lg .x:hover{background:rgba(255,255,255,.9)}
-html.lg .th{border-radius:12px;box-shadow:var(--lg-edge)}
+html.lg .catbar{background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 88%,transparent),color-mix(in srgb,var(--ink) 62%,transparent));border:1px solid rgba(255,255,255,.4);box-shadow:var(--lg-edge),0 12px 26px -10px rgba(14,22,48,.5);border-radius:22px}
+html.lg .foot{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 84%,transparent),var(--ink));border-top:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html.lg .x,html.lg .ar{background:var(--lg-fill-s);border:var(--lg-brd);box-shadow:var(--lg-edge),var(--lg-drop)}
+html.lg .th{border-radius:12px}
 html.lg .th.on{border-color:var(--brand)}
-html.lg .tag{-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);background:color-mix(in srgb,var(--sale) 78%,transparent);border:1px solid rgba(255,255,255,.6);box-shadow:inset 1px 1px 1px rgba(255,255,255,.6)}
-html.lg .tag.so{background:color-mix(in srgb,var(--ink) 72%,transparent)}
-html.lg .tag.bd{background:color-mix(in srgb,var(--gold) 80%,transparent)}
+html.lg .tag{background:color-mix(in srgb,var(--sale) 86%,transparent);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 1px rgba(255,255,255,.6)}
+html.lg .tag.so{background:color-mix(in srgb,var(--ink) 78%,transparent)}
+html.lg .tag.bd{background:color-mix(in srgb,var(--gold) 86%,transparent)}
 html.lg .qty button{background:rgba(255,255,255,.4)}
-html.lg #toast{background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 80%,transparent),color-mix(in srgb,var(--ink) 58%,transparent));-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.4);box-shadow:var(--lg-edge),0 12px 30px rgba(14,22,48,.28)}
-html.lg .wa{-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6)}
-html.lg ::selection{background:color-mix(in srgb,var(--brand) 30%,transparent)}
-/* ক্রোমিয়ামে আসল লেন্স-রিফ্র্যাকশন (JS বসায় html.lgr) */
-html.lg.lgr .top{-webkit-backdrop-filter:blur(8px) url(#lg-refract) saturate(1.9) brightness(1.04);backdrop-filter:blur(8px) url(#lg-refract) saturate(1.9) brightness(1.04)}
-html.lg.lgr .x,html.lg.lgr .ar,html.lg.lgr #toast,html.lg.lgr .wa{-webkit-backdrop-filter:blur(4px) url(#lg-refract) saturate(1.8);backdrop-filter:blur(4px) url(#lg-refract) saturate(1.8)}
-/* সাপোর্ট না থাকলে / কম স্বচ্ছতা চাইলে আরও অস্বচ্ছ */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.lg .top,html.lg .sheet,html.lg .sheet.pd{background:rgba(255,255,255,.88)}html.lg .foot{background:var(--ink)}}
-@media(prefers-reduced-transparency:reduce){html.lg{--lg-fill:rgba(255,255,255,.9);--lg-fill-s:#fff}html.lg .top,html.lg .sheet,html.lg .sheet.pd{background:rgba(255,255,255,.95);-webkit-backdrop-filter:none;backdrop-filter:none}}
+html.lg #toast{background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 88%,transparent),color-mix(in srgb,var(--ink) 66%,transparent));border:1px solid rgba(255,255,255,.4);box-shadow:var(--lg-edge),0 14px 30px -8px rgba(14,22,48,.5)}
+/* অ্যানিমেশন: শুধু transform/opacity, স্প্রিং-ইজ */
+html.lg .btn,html.lg .tab,html.lg .chip,html.lg .morebtn,html.lg .opt,html.lg .cartbtn,html.lg .card,html.lg .bn-i,html.lg .bn-home{transition:transform .38s cubic-bezier(.34,1.56,.5,1),background-color .2s,color .2s}
+html.lg .btn:active,html.lg .tab:active,html.lg .chip:active,html.lg .opt:active,html.lg .cartbtn:active,html.lg .morebtn:active,html.lg .bn-i:active,html.lg .bn-home:active{transform:scale(.94)}
+html.lg .card:active{transform:scale(.975)}
+@media(hover:hover){html.lg .card:hover{transform:translateY(-4px)}html.lg .btn:hover,html.lg .tab:hover,html.lg .chip:hover,html.lg .morebtn:hover,html.lg .opt:hover{transform:translateY(-2px)}}
+html.lg .btn:hover{box-shadow:var(--lg-edge),var(--lg-drop)}
+html.lg .rv{transition:opacity .5s ease-out,translate .55s cubic-bezier(.22,.9,.3,1);transition-delay:calc(min(var(--i,0),8)*40ms)}
+html.lg .wa{animation:none;transition:transform .3s cubic-bezier(.34,1.56,.5,1)}
+html.lg .wa::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(45,200,105,.7);pointer-events:none;animation:lgring 2.6s ease-out infinite}
+@keyframes lgring{from{transform:scale(1);opacity:.75}to{transform:scale(1.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){html.lg .wa::after{animation:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.lg .top,html.lg #bnav{background:rgba(255,255,255,.92)}}
+@media(prefers-reduced-transparency:reduce){html.lg{--lg-fill:rgba(255,255,255,.9);--lg-fill-s:#fff}html.lg .top{background:rgba(255,255,255,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 <style id="bn-css">
-/* মোবাইলে ক্যাটাগরি ও হোম নিচের নেভিগেশন বারে */
+/* মোবাইলে ক্যাটাগরি ও হোম নিচের নেভিগেশন বারে (html.bn থাকলে; অ্যাডমিন থেকে অন/অফ) */
 #bnav{display:none}
 @media(max-width:759px){
-  :root{--bn:62px}
-  #cats .tabs{display:none}
-  #cats{display:none}
-  #bnav{display:flex;align-items:center;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:35;height:calc(var(--bn) + env(safe-area-inset-bottom,0px));padding:6px max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(14,22,48,.08)}
-  #bnav:empty{display:none}
+  html.bn{--bn:62px}
+  html.bn #cats{display:none}
+  html.bn #bnav{display:flex;align-items:center;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:35;height:calc(var(--bn) + env(safe-area-inset-bottom,0px));padding:6px max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(14,22,48,.08);transform:translateZ(0)}
+  html.bn body{padding-bottom:calc(var(--bn) + env(safe-area-inset-bottom,0px))}
+  html.bn .wa{bottom:calc(var(--bn) + 14px + env(safe-area-inset-bottom,0px))}
+  html.bn #toast{bottom:calc(var(--bn) + 18px + env(safe-area-inset-bottom,0px))}
+  html.bn .copy{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
   .bn-home{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:58px;height:100%;border:0;background:none;border-radius:14px;color:var(--ink);font-size:12px;font-weight:700}
   .bn-home svg{width:22px;height:22px}
-  .bn-sc{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;height:100%;scroll-snap-type:x proximity}
+  .bn-sc{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;height:100%;overscroll-behavior-x:contain}
   .bn-sc::-webkit-scrollbar{display:none}
-  .bn-i{flex:none;scroll-snap-align:center;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px;white-space:nowrap}
+  .bn-i{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px;white-space:nowrap}
   .bn-i.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-  body:has(#bnav:not(:empty)){padding-bottom:calc(var(--bn) + env(safe-area-inset-bottom,0px))}
-  body:has(#bnav:not(:empty)) .wa{bottom:calc(var(--bn) + 14px + env(safe-area-inset-bottom,0px))}
-  body:has(#bnav:not(:empty)) #toast{bottom:calc(var(--bn) + 18px + env(safe-area-inset-bottom,0px))}
-  .copy{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
-  html.lg #bnav{left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom,0px));height:var(--bn);padding:6px 8px;border-radius:30px;background:var(--lg-fill-s);border:var(--lg-brd);-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);box-shadow:var(--lg-edge),0 10px 32px rgba(14,22,48,.18)}
-  html.lg body:has(#bnav:not(:empty)){padding-bottom:calc(var(--bn) + 18px + env(safe-area-inset-bottom,0px))}
-  html.lg body:has(#bnav:not(:empty)) .wa{bottom:calc(var(--bn) + 24px + env(safe-area-inset-bottom,0px))}
-  html.lg body:has(#bnav:not(:empty)) #toast{bottom:calc(var(--bn) + 28px + env(safe-area-inset-bottom,0px))}
-  html.lg .bn-home{background:var(--lg-fill);border:var(--lg-brd);box-shadow:var(--lg-edge)}
-  html.lg .bn-i{background:var(--lg-fill);border:var(--lg-brd);box-shadow:var(--lg-edge)}
-  html.lg .bn-i.on{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 88%,#fff 12%),color-mix(in srgb,var(--brand) 62%,transparent));border:1px solid rgba(255,255,255,.55);color:var(--brand-ink);box-shadow:var(--lg-edge),0 6px 16px color-mix(in srgb,var(--brand) 34%,transparent)}
+  html.lg.bn #bnav{left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom,0px));height:var(--bn);padding:6px 8px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,.36));border:var(--lg-brd);-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9);box-shadow:var(--lg-edge),0 14px 32px -8px rgba(30,40,90,.38)}
+  html.lg.bn body{padding-bottom:calc(var(--bn) + 18px + env(safe-area-inset-bottom,0px))}
+  html.lg.bn .wa{bottom:calc(var(--bn) + 24px + env(safe-area-inset-bottom,0px))}
+  html.lg.bn #toast{bottom:calc(var(--bn) + 28px + env(safe-area-inset-bottom,0px))}
+  html.lg .bn-home,html.lg .bn-i{background:var(--lg-fill);border:var(--lg-brd);box-shadow:var(--lg-edge)}
+  html.lg .bn-i.on{background:linear-gradient(145deg,color-mix(in srgb,var(--brand) 92%,#fff 8%),color-mix(in srgb,var(--brand) 66%,transparent));border:1px solid rgba(255,255,255,.5);color:var(--brand-ink);box-shadow:var(--lg-edge),0 8px 16px -6px color-mix(in srgb,var(--brand) 60%,transparent)}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.014" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div id="app"><div class="boot">লোড হচ্ছে…</div></div>
 <div id="layer"></div>
 <nav id="bnav" aria-label="ক্যাটাগরি"></nav>
@@ -451,7 +440,7 @@ const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const DISTRICTS='ঢাকা,গাজীপুর,নারায়ণগঞ্জ,নরসিংদী,মানিকগঞ্জ,মুন্সিগঞ্জ,কিশোরগঞ্জ,টাঙ্গাইল,ফরিদপুর,গোপালগঞ্জ,মাদারীপুর,রাজবাড়ী,শরীয়তপুর,চট্টগ্রাম,কক্সবাজার,কুমিল্লা,ফেনী,ব্রাহ্মণবাড়িয়া,চাঁদপুর,নোয়াখালী,লক্ষ্মীপুর,খাগড়াছড়ি,রাঙ্গামাটি,বান্দরবান,রাজশাহী,নাটোর,নওগাঁ,চাঁপাইনবাবগঞ্জ,পাবনা,সিরাজগঞ্জ,বগুড়া,জয়পুরহাট,খুলনা,বাগেরহাট,সাতক্ষীরা,যশোর,ঝিনাইদহ,মাগুরা,নড়াইল,কুষ্টিয়া,চুয়াডাঙ্গা,মেহেরপুর,বরিশাল,ভোলা,পটুয়াখালী,পিরোজপুর,ঝালকাঠি,বরগুনা,সিলেট,মৌলভীবাজার,হবিগঞ্জ,সুনামগঞ্জ,রংপুর,দিনাজপুর,গাইবান্ধা,কুড়িগ্রাম,লালমনিরহাট,নীলফামারী,পঞ্চগড়,ঠাকুরগাঁও,ময়মনসিংহ,জামালপুর,নেত্রকোণা,শেরপুর'.split(',');
 const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#e9ecf3"/><text x="200" y="255" font-size="24" text-anchor="middle" fill="#7a859c" font-family="sans-serif">No photo</text></svg>');
-const DEF={name:'Golden Era BD',tagline:'',logo:'',waIcon:'',brandColor:'#1E3A8A',liquidGlass:true,heroEyebrow:'',heroTitle:'',heroSub:'',heroBtn:'কেনাকাটা শুরু করুন',perks:[],marquee:[],about:'',policies:[],copyright:'© {year} Rafid Ahammed. সর্বস্বত্ব সংরক্ষিত।',orderEmail:'',ogImage:'',favicon:'',emailjsService:'',emailjsTemplate:'',emailjsKey:'',contactEmail:'',phone:'',whatsapp:'',facebook:'',address:'',bkash:'',nagad:'',feeIn:60,feeOut:120,freeOver:0};
+const DEF={name:'Golden Era BD',tagline:'',logo:'',waIcon:'',brandColor:'#1E3A8A',liquidGlass:true,bottomNav:true,heroEyebrow:'',heroTitle:'',heroSub:'',heroBtn:'কেনাকাটা শুরু করুন',perks:[],marquee:[],about:'',policies:[],copyright:'© {year} Rafid Ahammed. সর্বস্বত্ব সংরক্ষিত।',orderEmail:'',ogImage:'',favicon:'',emailjsService:'',emailjsTemplate:'',emailjsKey:'',contactEmail:'',phone:'',whatsapp:'',facebook:'',address:'',bkash:'',nagad:'',feeIn:60,feeOut:120,freeOver:0};
 let S=null;
 const ui={view:'home',depth:0,ev:'',cat:'',sub:'',q:'',sort:'',p:null,order:null,sending:false,err:'',key:'',errs:{},trk:{phone:'',res:null,err:'',busy:false}};
 const form=Object.assign({name:'',phone:'',district:'',upazila:'',address:'',note:'',pay:'cod',trx:''},lsGet('rb_form',{}));
@@ -508,7 +497,7 @@ function applyTheme(){
   const sh=S.shop,r=document.documentElement.style;
   r.setProperty('--brand',/^#[0-9a-f]{6}$/i.test(sh.brandColor)?sh.brandColor:'#1E3A8A');
   r.setProperty('--brand-ink',inkFor(sh.brandColor));
-  {const de=document.documentElement,on=sh.liquidGlass!==false&&sh.liquidGlass!=='false';de.classList.toggle('lg',on);de.classList.toggle('lgr',on&&/Chrome\//.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))}
+  {const de=document.documentElement;de.classList.toggle('lg',sh.liquidGlass!==false&&sh.liquidGlass!=='false');de.classList.remove('lgr')}
   if(!document.title)document.title=sh.name||'Golden Era BD';
   const md=$('meta[name=description]');if(md&&sh.tagline)md.content=sh.tagline;
   const ch=(sh.name||'R').trim().charAt(0).toUpperCase()||'R';
@@ -584,6 +573,9 @@ function renderEvents(){
 }
 function renderBnav(){
   const n=$('#bnav');if(!n)return;
+  const on=S.shop.bottomNav!==false&&S.shop.bottomNav!=='false';
+  document.documentElement.classList.toggle('bn',on);
+  if(!on){n.innerHTML='';return}
   const o=n.querySelector('.bn-sc'),sl=o?o.scrollLeft:0;
   const cs=S.categories.filter(c=>c.visible!==false);
   n.innerHTML=`<button class="bn-home" data-act="home" aria-label="হোম">${ICON.home}<span>হোম</span></button><div class="bn-sc"><button class="bn-i${!ui.cat?' on':''}" data-act="fcat" data-id="">সব পোশাক</button>${cs.map(c=>`<button class="bn-i${ui.cat===c.id?' on':''}" data-act="fcat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`;
