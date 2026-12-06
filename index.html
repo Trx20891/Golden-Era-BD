@@ -383,11 +383,40 @@ html.lg.lgr .x,html.lg.lgr .ar,html.lg.lgr #toast,html.lg.lgr .wa{-webkit-backdr
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.lg .top,html.lg .sheet,html.lg .sheet.pd{background:rgba(255,255,255,.88)}html.lg .foot{background:var(--ink)}}
 @media(prefers-reduced-transparency:reduce){html.lg{--lg-fill:rgba(255,255,255,.9);--lg-fill-s:#fff}html.lg .top,html.lg .sheet,html.lg .sheet.pd{background:rgba(255,255,255,.95);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
+<style id="bn-css">
+/* মোবাইলে ক্যাটাগরি ও হোম নিচের নেভিগেশন বারে */
+#bnav{display:none}
+@media(max-width:759px){
+  :root{--bn:62px}
+  #cats .tabs{display:none}
+  #cats{display:none}
+  #bnav{display:flex;align-items:center;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:35;height:calc(var(--bn) + env(safe-area-inset-bottom,0px));padding:6px max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(14,22,48,.08)}
+  #bnav:empty{display:none}
+  .bn-home{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:58px;height:100%;border:0;background:none;border-radius:14px;color:var(--ink);font-size:12px;font-weight:700}
+  .bn-home svg{width:22px;height:22px}
+  .bn-sc{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;height:100%;scroll-snap-type:x proximity}
+  .bn-sc::-webkit-scrollbar{display:none}
+  .bn-i{flex:none;scroll-snap-align:center;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px;white-space:nowrap}
+  .bn-i.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  body:has(#bnav:not(:empty)){padding-bottom:calc(var(--bn) + env(safe-area-inset-bottom,0px))}
+  body:has(#bnav:not(:empty)) .wa{bottom:calc(var(--bn) + 14px + env(safe-area-inset-bottom,0px))}
+  body:has(#bnav:not(:empty)) #toast{bottom:calc(var(--bn) + 18px + env(safe-area-inset-bottom,0px))}
+  .copy{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
+  html.lg #bnav{left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom,0px));height:var(--bn);padding:6px 8px;border-radius:30px;background:var(--lg-fill-s);border:var(--lg-brd);-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);box-shadow:var(--lg-edge),0 10px 32px rgba(14,22,48,.18)}
+  html.lg body:has(#bnav:not(:empty)){padding-bottom:calc(var(--bn) + 18px + env(safe-area-inset-bottom,0px))}
+  html.lg body:has(#bnav:not(:empty)) .wa{bottom:calc(var(--bn) + 24px + env(safe-area-inset-bottom,0px))}
+  html.lg body:has(#bnav:not(:empty)) #toast{bottom:calc(var(--bn) + 28px + env(safe-area-inset-bottom,0px))}
+  html.lg .bn-home{background:var(--lg-fill);border:var(--lg-brd);box-shadow:var(--lg-edge)}
+  html.lg .bn-i{background:var(--lg-fill);border:var(--lg-brd);box-shadow:var(--lg-edge)}
+  html.lg .bn-i.on{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 88%,#fff 12%),color-mix(in srgb,var(--brand) 62%,transparent));border:1px solid rgba(255,255,255,.55);color:var(--brand-ink);box-shadow:var(--lg-edge),0 6px 16px color-mix(in srgb,var(--brand) 34%,transparent)}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.014" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div id="app"><div class="boot">লোড হচ্ছে…</div></div>
 <div id="layer"></div>
+<nav id="bnav" aria-label="ক্যাটাগরি"></nav>
 <a id="wa" class="wa" hidden target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ করুন"></a>
 <div id="toast" hidden></div>
 <noscript><div class="boot"><h1>Golden Era BD</h1><p>ছেলে, মেয়ে ও বাচ্চাদের পছন্দের পোশাক, ক্যাশ অন ডেলিভারি ও সারা বাংলাদেশে হোম ডেলিভারি। ওয়েবসাইট দেখতে JavaScript চালু করুন।</p></div></noscript>
@@ -455,6 +484,7 @@ function totals(list){
 }
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},2600)}
 const ICON={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
   bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
   share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>',
@@ -552,6 +582,14 @@ function renderEvents(){
   const evs=S.events.filter(e=>e.active!==false);
   $('#events').innerHTML=evs.length?`<div class="sec-h"><h2>বিশেষ কালেকশন</h2></div><div class="evs">${evs.map(e=>{const n=countEv(e.id);return `<button class="ev${ui.ev===e.id?' on':''}" data-act="ev" data-id="${e.id}" style="--c:${esc(e.color||'#243B7A')}"><small>কালেকশন</small><b>${esc(e.name)}</b><span>${n?bn(n)+'টি পণ্য':'শীঘ্রই আসছে'}</span></button>`}).join('')}</div>`:'';
 }
+function renderBnav(){
+  const n=$('#bnav');if(!n)return;
+  const o=n.querySelector('.bn-sc'),sl=o?o.scrollLeft:0;
+  const cs=S.categories.filter(c=>c.visible!==false);
+  n.innerHTML=`<button class="bn-home" data-act="home" aria-label="হোম">${ICON.home}<span>হোম</span></button><div class="bn-sc"><button class="bn-i${!ui.cat?' on':''}" data-act="fcat" data-id="">সব পোশাক</button>${cs.map(c=>`<button class="bn-i${ui.cat===c.id?' on':''}" data-act="fcat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`;
+  const sc=n.querySelector('.bn-sc');
+  if(sc){sc.scrollLeft=sl;const a=sc.querySelector('.bn-i.on');if(a){const l=a.offsetLeft-(sc.clientWidth-a.offsetWidth)/2;sc.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
+}
 function renderCats(){
   const _t=document.querySelector('#cats .tabs'),_c=document.querySelector('#subs .chips'),_tl=_t?_t.scrollLeft:0,_cl=_c?_c.scrollLeft:0;
   const cs=S.categories.filter(c=>c.visible!==false);
@@ -559,6 +597,7 @@ function renderCats(){
   const c=catOf(ui.cat);
   const subs=c?c.subs.filter(s=>S.products.some(p=>shown(p)&&p.cat===c.id&&p.sub===s.id)):[];
   $('#subs').innerHTML=subs.length?`<div class="chips"><button class="chip${!ui.sub?' on':''}" data-act="sub" data-id="">সব</button>${subs.map(s=>`<button class="chip${ui.sub===s.id?' on':''}" data-act="sub" data-id="${s.id}">${esc(s.name)}</button>`).join('')}</div>`:'';
+  renderBnav();
   const nt=document.querySelector('#cats .tabs'),nc=document.querySelector('#subs .chips');
   if(nt){nt.scrollLeft=_tl;const a=nt.querySelector('.tab.on');if(a){const l=a.offsetLeft-(nt.clientWidth-a.offsetWidth)/2;nt.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
   if(nc){nc.scrollLeft=_cl;const a=nc.querySelector('.chip.on');if(a){const l=a.offsetLeft-(nc.clientWidth-a.offsetWidth)/2;nc.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
