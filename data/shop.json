@@ -2356,6 +2356,68 @@
       ]
     },
     {
+      "id": "p91pqiw",
+      "code": "RB-453",
+      "name": "Full Sleeve T-Shirt & Trouser Set",
+      "cat": "c-boys",
+      "sub": "sumq9qj",
+      "events": [],
+      "price": 790,
+      "old": 1250,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "কম্বো: ফুল স্লিভ টি-শার্ট ও ট্রাউজার\nটি-শার্ট ফেব্রিক: ১০০% কটন\nটি-শার্ট GSM: ২০০\nট্রাউজার ফেব্রিক: হাই কোয়ালিটি সুইটস ফেব্রিক\nডিজাইন: ড্রপ শোল্ডার ও রিল্যাক্সড ফিট\nপ্রিন্ট: প্রিমিয়াম DTF টাইগার প্রিন্ট\nসাইজ গাইডঃ\n\nT-Shirt Size (ইঞ্চিতে):\nM: Chest 40 | Length 28\nL: Chest 42 | Length 29\nXL: Chest 44 | Length 30\nTrouser Size (ইঞ্চিতে):\nM: Waist 28/30 | Length 39\nL: Waist 30/32 | Length 40\nXL: Waist 34/36 | Length 41",
+      "soldOut": false,
+      "visible": true,
+      "featured": false,
+      "badge": "",
+      "video": "",
+      "variants": [
+        {
+          "id": "vqhiude",
+          "name": "কালো",
+          "hex": "#0a0a09",
+          "imgs": [
+            "images/jv16snmxk0fj6b.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p22zohx",
+      "code": "RB-454",
+      "name": "Full Sleeve T-Shirt & Trouser Set",
+      "cat": "c-boys",
+      "sub": "sumq9qj",
+      "events": [],
+      "price": 790,
+      "old": 1250,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "কম্বো: ফুল স্লিভ টি-শার্ট ও ট্রাউজার\nটি-শার্ট ফেব্রিক: ১০০% কটন\nটি-শার্ট GSM: ২০০\nট্রাউজার ফেব্রিক: হাই কোয়ালিটি সুইটস ফেব্রিক\nডিজাইন: ড্রপ শোল্ডার ও রিল্যাক্সড ফিট\nপ্রিন্ট: প্রিমিয়াম DTF টাইগার প্রিন্ট\nসাইজ গাইডঃ\n\nT-Shirt Size (ইঞ্চিতে):\nM: Chest 40 | Length 28\nL: Chest 42 | Length 29\nXL: Chest 44 | Length 30\nTrouser Size (ইঞ্চিতে):\nM: Waist 28/30 | Length 39\nL: Waist 30/32 | Length 40\nXL: Waist 34/36 | Length 41",
+      "soldOut": false,
+      "visible": true,
+      "featured": false,
+      "badge": "",
+      "video": "",
+      "variants": [
+        {
+          "id": "vkiyqra",
+          "name": "কালো",
+          "hex": "#0a0a09",
+          "imgs": [
+            "images/3px5hsmxk0fpw9.jpg"
+          ]
+        }
+      ]
+    },
+    {
       "id": "puhz8xc",
       "code": "RB-378",
       "name": "Full Sleeve T-Shirt & Trouser Set",
