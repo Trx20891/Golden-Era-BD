@@ -932,6 +932,7 @@ async function confirmOrder(){
   ui.sending=false;finishOrder();
 }
 function finishOrder(){
+  try{if(window.fbq&&ui.order)fbq('track','Purchase',{value:ui.order.total,currency:'BDT'},{eventID:ui.order.code})}catch(e){}
   try{saveOrderFS(ui.order)}catch(e){}
   if(buyNow)buyNow=null;else{cart=[];saveCart()}
   updateCart();
@@ -1046,6 +1047,7 @@ function act(el,e){
       const p=prod(ui.p.pid);
       if(p.variants.length>1&&!ui.p.vpick){ui.p.verr=1;renderLayer();break}
       if(p.sizes.length&&!ui.p.size){ui.p.err=1;renderLayer();break}
+      try{if(window.fbq)fbq('track','AddToCart',{value:p.price*ui.p.qty,currency:'BDT'})}catch(e){}
       trackEv('add_to_cart',{currency:'BDT',value:p.price*ui.p.qty,items:[{item_id:String(p.code||p.id),item_name:p.name,price:p.price,quantity:ui.p.qty}]});
       if(a==='add-go'){
         buyNow={pid:ui.p.pid,vid:ui.p.vid,size:ui.p.size,qty:ui.p.qty};
@@ -1066,7 +1068,7 @@ function act(el,e){
       const k=Object.keys(ui.errs);
       if(k.length){['name','phone','district','address','trx'].forEach(x=>{const m=$('#e-'+x),i=$('#f-'+x);if(m)m.textContent=ui.errs[x]||'';if(i)i.classList.toggle('invalid',!!ui.errs[x])});const f=['name','phone','district','address','trx'].find(x=>ui.errs[x]);const el2=$('#f-'+f);if(el2){el2.scrollIntoView({block:'center'});el2.focus({preventScroll:true})}break}
       lsSet('rb_form',{name:form.name,phone:form.phone,district:form.district,upazila:form.upazila,address:form.address});
-      ui.order=buildOrder();ui.err='';startFraud(ui.order);push('review');break}
+      ui.order=buildOrder();ui.err='';try{if(window.fbq)fbq('track','InitiateCheckout',{value:ui.order.total,currency:'BDT'})}catch(e){}startFraud(ui.order);push('review');break}
     case 'confirm':if(ui.sending)break;ui.askConfirm=true;showConfirmPop();break;
     case 'cf-yes':closeConfirmPop();confirmOrder();break;
     case 'cf-no':closeConfirmPop();break;
