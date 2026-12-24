@@ -610,18 +610,19 @@ function chartBox(p){
   <details><summary>Paste measurements as text</summary><textarea class="in" id="chpaste" placeholder="M = Chest-40, Length-26&#10;L = Chest-42, Length-27&#10;or:&#10;M 40 26 25"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm pri" data-act="ch-paste" ${at}>Fill from this text</button><button class="btn sm" data-act="ch-desc" ${at}>Fill from product description</button></div></details>
   <button class="btn sm bad" style="margin-top:10px" data-act="ch-clear" ${at}>Clear chart</button>`;
 }
-const CH_NAMES=[['Chest',/chest|বুক|চেস্ট/i],['Length',/length|লম্বা|লেন্থ|দৈর্ঘ্য/i],['Sleeve',/sleeve|হাতা|স্লিভ/i],['Waist',/waist|কোমর/i],['Shoulder',/shoulder|কাঁধ|পুট/i],['Thigh',/thigh|থাই|রান/i],['Hip',/hip|হিপ/i]];
+const CH_NAMES=[['Chest',/chest|body|বুক|চেস্ট|বডি/i],['Length',/length|lenth|lengh|long|লম্বা|লেন্থ|লেংথ|লং|ঝুল|দৈর্ঘ্য/i],['Sleeve',/sleeve|hand|হাতা|স্লিভ/i],['Waist',/waist|west|কোমর/i],['Shoulder',/shoulder|কাঁধ|পুট/i],['Thigh',/thigh|থাই|রান/i],['Hip',/hip|হিপ/i]];
 const sizeKey=z=>String(z).toUpperCase().replace(/^2XL$/,'XXL').replace(/^3XL$/,'XXXL');
 function parseChart(text,p){
   const t=toEn(text||''),own=z=>p.sizes.find(x=>sizeKey(x)===sizeKey(z))||z.toUpperCase();
-  const marks=[...t.matchAll(/(?<![A-Za-z0-9.])(XS|[2-5]XL|X{0,3}L|S|M|\d{2})\s*[=:]/gi)];
-  const found=[];
+  const marks=[...t.matchAll(/(?<![A-Za-z0-9.])(XS|[2-5]XL|X{0,3}L|S|M|\d{2}(?=\s*[=:]))(?:\s*[=:]|(?=[\s\-–|(]+(?:chest|body|length|lenth|lengh|long|sleeve|hand|waist|west|shoulder|thigh|hip|বুক|চেস্ট|বডি|লম্বা|লেন্থ|লেংথ|লং|ঝুল|দৈর্ঘ্য|হাতা|স্লিভ|কোমর|কাঁধ|পুট|থাই|রান|হিপ)))/gi)];
+  const found=[],bare={};
   marks.forEach((m,k)=>{
     const seg=t.slice(m.index+m[0].length,k+1<marks.length?marks[k+1].index:t.length),vals={};
-    for(const x of seg.matchAll(/(chest|length|sleeve|waist|shoulder|thigh|hip|বুক|চেস্ট|লম্বা|লেন্থ|দৈর্ঘ্য|হাতা|স্লিভ|কোমর|কাঁধ|পুট|থাই|রান|হিপ)(?:\s*\([^)]*\))?\s*[-–:=]?\s*(\d+(?:\.\d+)?)/gi)){
+    for(const x of seg.matchAll(/(chest|body|length|lenth|lengh|long|sleeve|hand|waist|west|shoulder|thigh|hip|বুক|চেস্ট|বডি|লম্বা|লেন্থ|লেংথ|লং|ঝুল|দৈর্ঘ্য|হাতা|স্লিভ|কোমর|কাঁধ|পুট|থাই|রান|হিপ)(?:\s*\([^)]*\))?\s*[-–:=]?\s*(\d+(?:\.\d+)?)/gi)){
       const n=CH_NAMES.find(a=>a[1].test(x[1]));if(n&&!(n[0] in vals))vals[n[0]]=x[2];
     }
     if(Object.keys(vals).length)found.push([own(m[1]),vals]);
+    else{const b=/^[\s\-–]*(\d+(?:\.\d+)?(?:[ \t,|\/\-–"”]+\d+(?:\.\d+)?)*)/.exec(seg.replace(/inches|inch|ইঞ্চি/gi,''));if(b){const v=b[1].match(/\d+(?:\.\d+)?/g).slice(0,4);while(v.length<4)v.push('');bare[own(m[1])]=v}}
   });
   if(found.length){
     const names=[];found.forEach(f=>Object.keys(f[1]).forEach(n=>{if(!names.includes(n))names.push(n)}));
@@ -629,7 +630,7 @@ function parseChart(text,p){
     const rows={};found.forEach(([z,v])=>{rows[z]=cols.map(n=>v[n]||'')});
     return {cols,rows};
   }
-  const rows={};
+  const rows=Object.assign({},bare);
   t.split('\n').forEach(line=>{
     const m=/^\s*(XS|[2-5]XL|X{0,3}L|S|M|\d{2})[\s,|\-]+(\d[\d.\s,|\/]*)$/i.exec(line);
     if(m){const v=m[2].match(/\d+(?:\.\d+)?/g).slice(0,4);while(v.length<4)v.push('');rows[own(m[1])]=v}
