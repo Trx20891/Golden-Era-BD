@@ -98,6 +98,12 @@ main{padding-bottom:70px;min-width:0}
 .pi .acts{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
 @media(min-width:700px){.pi .acts{grid-column:auto;justify-content:flex-end}}
 .pi.hid{opacity:.6}
+/* size chart */
+.chg{display:grid;grid-template-columns:40px repeat(4,minmax(0,1fr));gap:6px;align-items:center;margin-top:8px}
+.chg .in{padding:8px 4px;text-align:center}
+.chg .in.h{font-weight:700;font-size:13px;background:var(--soft)}
+.chg b{text-align:center;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600;color:var(--brand);margin:8px 0}
 /* categories / events */
 .cat{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fff}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
@@ -588,6 +594,64 @@ function pHelp(){
   <div class="card"><h2>Safety</h2><p class="hint">Your access token is the key to your repository. Keep it private. If it leaks, delete it in GitHub (Settings → Developer settings) and create a new one.</p></div>`;
 }
 
+/* ---------- size chart ---------- */
+const CH_COLS=['Chest','Length','Sleeve',''];
+const chartOf=p=>p.chart||(p.chart={cols:CH_COLS.slice(),rows:{},note:''});
+const chSizes=p=>p.sizes.length?p.sizes:Object.keys((p.chart&&p.chart.rows)||{});
+function chartBox(p){
+  const c=p.chart||{cols:CH_COLS,rows:{},note:''},sizes=chSizes(p);
+  if(!sizes.length)return '<p class="hint">First write the sizes in the "Sizes" box above (e.g. M, L, XL).</p>';
+  const others=S.products.filter(x=>x!==p&&x.chart&&Object.keys(x.chart.rows||{}).length);
+  const at=`data-p="${p.id}"`;
+  return `${others.length?`<div class="fld"><label>Copy from another product <small>(fastest)</small></label><select class="in" ${at} data-f="chcopy"><option value="">Choose a product…</option>${others.map(x=>`<option value="${x.id}">${esc((x.code?x.code+' · ':'')+x.name)}</option>`).join('')}</select></div>`:''}
+  <div class="chg"><span></span>${[0,1,2,3].map(i=>`<input class="in h" ${at} data-f="chcol" data-i="${i}" value="${esc(c.cols[i]||'')}" placeholder="Extra" aria-label="Column ${i+1} name">`).join('')}
+  ${sizes.map(z=>`<b>${esc(z)}</b>${[0,1,2,3].map(i=>`<input class="in" ${at} data-f="chval" data-z="${esc(z)}" data-i="${i}" value="${esc((c.rows[z]||[])[i]||'')}" inputmode="decimal" aria-label="${esc(z+' '+(c.cols[i]||'extra'))}">`).join('')}`).join('')}</div>
+  <div class="fld"><label>Note under the chart <small>(optional)</small></label><input class="in" ${at} data-f="chnote" value="${esc(c.note||'')}" placeholder="যেমন: মাপে সামান্য কম-বেশি হতে পারে।"></div>
+  <details><summary>Paste measurements as text</summary><textarea class="in" id="chpaste" placeholder="M = Chest-40, Length-26&#10;L = Chest-42, Length-27&#10;or:&#10;M 40 26 25"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm pri" data-act="ch-paste" ${at}>Fill from this text</button><button class="btn sm" data-act="ch-desc" ${at}>Fill from product description</button></div></details>
+  <button class="btn sm bad" style="margin-top:10px" data-act="ch-clear" ${at}>Clear chart</button>`;
+}
+const CH_NAMES=[['Chest',/chest|বুক|চেস্ট/i],['Length',/length|লম্বা|লেন্থ|দৈর্ঘ্য/i],['Sleeve',/sleeve|হাতা|স্লিভ/i],['Waist',/waist|কোমর/i],['Shoulder',/shoulder|কাঁধ|পুট/i],['Thigh',/thigh|থাই|রান/i],['Hip',/hip|হিপ/i]];
+const sizeKey=z=>String(z).toUpperCase().replace(/^2XL$/,'XXL').replace(/^3XL$/,'XXXL');
+function parseChart(text,p){
+  const t=toEn(text||''),own=z=>p.sizes.find(x=>sizeKey(x)===sizeKey(z))||z.toUpperCase();
+  const marks=[...t.matchAll(/(?<![A-Za-z0-9.])(XS|[2-5]XL|X{0,3}L|S|M|\d{2})\s*[=:]/gi)];
+  const found=[];
+  marks.forEach((m,k)=>{
+    const seg=t.slice(m.index+m[0].length,k+1<marks.length?marks[k+1].index:t.length),vals={};
+    for(const x of seg.matchAll(/(chest|length|sleeve|waist|shoulder|thigh|hip|বুক|চেস্ট|লম্বা|লেন্থ|দৈর্ঘ্য|হাতা|স্লিভ|কোমর|কাঁধ|পুট|থাই|রান|হিপ)(?:\s*\([^)]*\))?\s*[-–:=]?\s*(\d+(?:\.\d+)?)/gi)){
+      const n=CH_NAMES.find(a=>a[1].test(x[1]));if(n&&!(n[0] in vals))vals[n[0]]=x[2];
+    }
+    if(Object.keys(vals).length)found.push([own(m[1]),vals]);
+  });
+  if(found.length){
+    const names=[];found.forEach(f=>Object.keys(f[1]).forEach(n=>{if(!names.includes(n))names.push(n)}));
+    const cols=names.slice(0,4);while(cols.length<4)cols.push('');
+    const rows={};found.forEach(([z,v])=>{rows[z]=cols.map(n=>v[n]||'')});
+    return {cols,rows};
+  }
+  const rows={};
+  t.split('\n').forEach(line=>{
+    const m=/^\s*(XS|[2-5]XL|X{0,3}L|S|M|\d{2})[\s,|\-]+(\d[\d.\s,|\/]*)$/i.exec(line);
+    if(m){const v=m[2].match(/\d+(?:\.\d+)?/g).slice(0,4);while(v.length<4)v.push('');rows[own(m[1])]=v}
+  });
+  return Object.keys(rows).length?{cols:null,rows}:null;
+}
+function fillChart(p,text){
+  const r=parseChart(text,p);
+  if(!r){toast('No measurements found in that text');return}
+  const c=chartOf(p);
+  if(r.cols){
+    const cols=r.cols.filter(Boolean);c.cols.forEach(n=>{if(n&&cols.length<4&&!cols.includes(n))cols.push(n)});while(cols.length<4)cols.push('');
+    const remap=(row,from)=>cols.map(n=>{const i=n?from.indexOf(n):-1;return i<0?'':(row[i]||'')});
+    Object.keys(c.rows).forEach(z=>{c.rows[z]=remap(c.rows[z],c.cols)});
+    Object.entries(r.rows).forEach(([z,row])=>{const nw=remap(row,r.cols),old=c.rows[z]||[];c.rows[z]=nw.map((v,i)=>v||old[i]||'')});
+    c.cols=cols;
+  }else Object.assign(c.rows,r.rows);
+  markDirty();renderDrawer();
+  const miss=p.sizes.length?Object.keys(r.rows).filter(z=>!p.sizes.includes(z)):[];
+  toast(miss.length?'Filled. Add '+miss.join(', ')+' to the Sizes box to show them.':'Chart filled. Please check the numbers.');
+}
+
 /* ---------- product drawer ---------- */
 function renderDrawer(){
   const D=$('#drawer'),sc=D.querySelector('.db'),top=sc?sc.scrollTop:0;
@@ -613,6 +677,7 @@ function drawerHtml(p){
   <div class="lbl">Event collections</div><div class="evchk">${S.events.map(e=>`<label class="chk"><input type="checkbox" data-p="${p.id}" data-f="event" data-ev="${e.id}"${p.events.includes(e.id)?' checked':''}> ${esc(e.name)}</label>`).join('')||'<span class="hint">No collections created yet.</span>'}</div></div>
   <div class="sec"><h3>Price & sizes</h3><div class="g2">${fld('Selling price (৳)',pf('price',p.price||'','inputmode="numeric"'))}${fld('Old price (৳)',pf('old',p.old||'','inputmode="numeric"'),'(shows a discount; leave empty for none)')}</div>${fld('Sizes',pf('sizes',p.sizes.join(', ')),'(separate with commas, e.g. M, L, XL. Leave empty if sizes do not apply)')}
   ${fld('Badge text',pf('badge',p.badge||''),'(optional, e.g. New)')}</div>
+  <div class="sec"><h3>Size chart <small class="hint">(inches, optional)</small></h3><p class="hint" style="margin:0">Leave empty to show no chart. Empty columns are hidden on the website.</p><div id="chartbox">${chartBox(p)}</div></div>
   <div class="sec"><h3>Description</h3><textarea class="in" data-p="${p.id}" data-f="desc" style="min-height:110px">${esc(p.desc)}</textarea></div>
   <div class="sec"><h3>Colors & photos</h3><p class="hint" style="margin:0">Add 2–4 photos for each color. If the product has only one color, keep a single entry. Customers pick a color on the website only when there is more than one.</p>
   ${p.variants.map(v=>`<div class="var"><div class="vh"><input class="in" data-p="${p.id}" data-v="${v.id}" data-f="vname" placeholder="Color name, e.g. Black" value="${esc(v.name)}" aria-label="Color name"><input type="color" data-p="${p.id}" data-v="${v.id}" data-f="vhex" value="${esc(v.hex||'#888888')}" aria-label="Color"><button class="btn sm bad" data-act="del-v" data-p="${p.id}" data-v="${v.id}"${p.variants.length<2?' disabled':''}>Remove</button></div>
@@ -697,6 +762,9 @@ document.addEventListener('click',async e=>{
     case 'mv':if(fixed(S.products,S.products.findIndex(x=>x.id===id),d)){markDirty();repage()}break;
     case 'dup-p':{const p=prod(id),n=JSON.parse(JSON.stringify(p));n.id='p'+uid();n.code=nextCode();n.name=p.name;n.variants.forEach(v=>v.id='v'+uid());S.products.splice(S.products.indexOf(p)+1,0,n);markDirty();ui.edit=n.id;ui.page='products';render();renderDrawer();break}
     case 'del-p':if(ui.confirm==='p'+id){S.products=S.products.filter(x=>x.id!==id);ui.confirm='';markDirty()}else ui.confirm='p'+id;repage();break;
+    case 'ch-paste':fillChart(prod(el.dataset.p),$('#chpaste').value);break;
+    case 'ch-desc':fillChart(prod(el.dataset.p),prod(el.dataset.p).desc);break;
+    case 'ch-clear':delete prod(el.dataset.p).chart;markDirty();renderDrawer();break;
     case 'add-v':{const p=prod(el.dataset.p);p.variants.push({id:'v'+uid(),name:'',hex:'#888888',imgs:[]});markDirty();renderDrawer();break}
     case 'del-v':{const p=prod(el.dataset.p);if(p.variants.length>1){p.variants=p.variants.filter(v=>v.id!==el.dataset.v);markDirty();renderDrawer()}break}
     case 'add-img':{const v=prod(el.dataset.p).variants.find(x=>x.id===el.dataset.v);const first=!v.imgs.length,path=await newImage(900,false,'');if(path){v.imgs.push(path);if(lastColor&&(first||!v.name)){const nm=(v.name||'').trim();if(!nm||nm==='Default'){v.name=lastColor.name;v.hex=lastColor.hex}else if(first){v.hex=lastColor.hex}toast('Color detected: '+lastColor.name+' (you can change it)')}markDirty();renderDrawer()}break}
@@ -732,7 +800,11 @@ function onField(e){
     else if(f==='badge')p.badge=el.value;
     else if(f==='price')p.price=num(el.value);
     else if(f==='old')p.old=num(el.value);
-    else if(f==='sizes')p.sizes=el.value.split(/[,،\s]+/).map(x=>x.trim()).filter(Boolean);
+    else if(f==='sizes'){p.sizes=el.value.split(/[,،\s]+/).map(x=>x.trim()).filter(Boolean);if(ch){const b=$('#chartbox');if(b)b.innerHTML=chartBox(p)}}
+    else if(f==='chcol')chartOf(p).cols[+el.dataset.i]=el.value;
+    else if(f==='chval'){const r=chartOf(p).rows,z=el.dataset.z;(r[z]||(r[z]=['','','','']))[+el.dataset.i]=toEn(el.value).trim()}
+    else if(f==='chnote')chartOf(p).note=el.value;
+    else if(f==='chcopy'){const x=prod(el.value);if(!x)return;p.chart=JSON.parse(JSON.stringify(x.chart));markDirty();renderDrawer();toast('Chart copied');return}
     else if(f==='video'){if(el.value.trim()||!(p.video||'').startsWith('videos/'))p.video=el.value.trim()}
     else if(f==='visible')p.visible=el.checked;
     else if(f==='soldOut')p.soldOut=el.checked;
