@@ -262,6 +262,15 @@ html.lock .wa{display:none}
 .qty button{width:40px;height:40px;border:0;background:var(--soft);font-size:20px}
 .qty span{min-width:42px;text-align:center;font-weight:700}
 .btns{display:grid;gap:10px;margin-top:20px}
+.szc{margin-top:20px}
+.szc h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.szc .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.szc table{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+.szc th,.szc td{padding:10px 8px;border-top:1px solid var(--line)}
+.szc thead th{border-top:0;background:var(--soft);font-weight:700}
+.szc tbody tr:nth-child(odd){background:#FFF3DF}
+.szc tbody th{font-weight:700}
+.szc p{margin:8px 0 0;font-size:13.5px;color:var(--mute)}
 .assure{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:14px;color:var(--mute)}
 .assure span::before{content:"✓";color:var(--ok);font-weight:700;margin-right:5px}
 .sheet h2.t{font-size:24px;font-weight:800;padding-right:46px;margin-bottom:10px}
@@ -755,8 +764,17 @@ function productSheet(){
   if(p.sizes.length)h+=`<div class="lbl">সাইজ</div><div class="opts">${p.sizes.map(z=>`<button class="opt${z===ui.p.size?' on':''}" data-act="pick-s" data-v="${esc(z)}">${esc(z)}</button>`).join('')}</div>${ui.p.err?'<div class="err">আগে সাইজ বাছাই করুন।</div>':''}`;
   h+=`<div class="lbl">পরিমাণ</div><div class="qty"><button data-act="pq" data-d="-1" aria-label="কমান">−</button><span>${bn(ui.p.qty)}</span><button data-act="pq" data-d="1" aria-label="বাড়ান">+</button></div>
   <div class="btns"><button class="btn pri" data-act="add-go">এখনই অর্ডার করুন</button><button class="btn" data-act="add">কার্টে যোগ করুন</button>${waNum()?`<a class="btn ghost" target="_blank" rel="noopener" href="${esc(waLink('আমি এই পণ্যটি সম্পর্কে জানতে চাই: '+p.name+(p.code?' (কোড: '+p.code+')':'')))}">WhatsApp-এ জিজ্ঞাসা করুন</a>`:''}</div>
+  ${chartHtml(p)}
   <div class="assure">${(S.shop.perks||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div>${descH}</div></div></div>`;
   return h;
+}
+function chartHtml(p){
+  const c=p.chart;if(!c||!c.rows)return '';
+  const has=x=>String(x==null?'':x).trim()!=='';
+  const sizes=(p.sizes.length?p.sizes:Object.keys(c.rows)).filter(z=>(c.rows[z]||[]).some(has));
+  if(!sizes.length)return '';
+  const ix=(c.cols||[]).map((n,i)=>i).filter(i=>sizes.some(z=>has(c.rows[z][i])));
+  return `<div class="szc"><h3>সাইজ চার্ট (ইঞ্চিতে)</h3><div class="tw"><table><thead><tr><th scope="col">Size</th>${ix.map(i=>`<th scope="col">${esc(c.cols[i])}</th>`).join('')}</tr></thead><tbody>${sizes.map(z=>`<tr><th scope="row">${esc(z)}</th>${ix.map(i=>`<td>${has(c.rows[z][i])?esc(c.rows[z][i]):'-'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${c.note?`<p>${esc(c.note)}</p>`:''}</div>`;
 }
 const s3=n=>`<ol class="s3">${['তথ্য দিন','কনফার্ম করুন','সম্পন্ন'].map((t,i)=>`<li class="${i+1<=n?'on':''}">${bn(i+1)}. ${t}</li>`).join('')}</ol>`;
 function itemRow(i,ctl){
