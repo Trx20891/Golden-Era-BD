@@ -63,6 +63,14 @@
         "h": 50,
         "src": "https://bauval.org/22/26b50f4e4930795e240ffdf00485ffe3"
       }
+    ],
+    "promos": [
+      {
+        "code": "golden27",
+        "percent": 2,
+        "expires": "2027-03-05",
+        "active": true
+      }
     ]
   },
   "categories": [
