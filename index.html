@@ -469,7 +469,7 @@ const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w
 const DEF={name:'Golden Era BD',tagline:'',logo:'',waIcon:'',brandColor:'#1E3A8A',liquidGlass:true,bottomNav:true,heroEyebrow:'',heroTitle:'',heroSub:'',heroBtn:'কেনাকাটা শুরু করুন',perks:[],marquee:[],about:'',policies:[],copyright:'© {year} Rafid Ahammed. সর্বস্বত্ব সংরক্ষিত।',orderEmail:'',ogImage:'',favicon:'',emailjsService:'',emailjsTemplate:'',emailjsKey:'',contactEmail:'',phone:'',whatsapp:'',facebook:'',address:'',bkash:'',nagad:'',feeIn:60,feeOut:120,freeOver:0};
 let S=null;
 const ui={view:'home',depth:0,ev:'',cat:'',sub:'',q:'',sort:'',p:null,order:null,sending:false,err:'',key:'',errs:{},trk:{phone:'',res:null,err:'',busy:false}};
-const form=Object.assign({name:'',phone:'',district:'',upazila:'',address:'',note:'',pay:'cod',trx:''},lsGet('rb_form',{}));
+const form=Object.assign({name:'',phone:'',district:'',upazila:'',address:'',note:'',pay:'cod',trx:'',promo:'',promoApplied:''},lsGet('rb_form',{}));
 form.note='';form.trx='';form.pay='cod';
 let cart=lsGet('rb_cart',[]);
 let buyNow=null; /* 'এখনই অর্ডার' এর পণ্য: কার্টে সেভ হয় না */
@@ -491,11 +491,13 @@ const fbUrl=()=>{const v=(S.shop.facebook||'').trim();return !v?'':/^https?:/i.t
 const normPhone=v=>{let d=toEn(v).replace(/[\s\-+]/g,'');if(/^88/.test(d)&&d.length===13)d=d.slice(2);return /^01[3-9]\d{8}$/.test(d)?d:''};
 const saveCart=()=>lsSet('rb_cart',cart);
 const cartCount=()=>cart.reduce((a,i)=>a+i.qty,0);
+function promoOf(code){const c=(code||'').trim().toLowerCase();if(!c)return null;return (S.shop.promos||[]).find(p=>p.active!==false&&(p.code||'').trim().toLowerCase()===c&&(!p.expires||new Date(p.expires+'T23:59:59')>=new Date()))||null}
 function totals(list){
   const sub=(list||co()).reduce((a,i)=>{const p=prod(i.pid);return a+(p?p.price*i.qty:0)},0);
   let fee=null;
   if(form.district){fee=form.district==='ঢাকা'?+S.shop.feeIn||0:+S.shop.feeOut||0;if(+S.shop.freeOver>0&&sub>=+S.shop.freeOver)fee=0}
-  return {sub,fee,total:sub+(fee||0)};
+  const pr=promoOf(form.promoApplied),discount=pr?Math.round(sub*(+pr.percent||0)/100):0;
+  return {sub,fee,discount,promo:pr?pr.code:'',total:sub-discount+(fee||0)};
 }
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},2600)}
 const ICON={
@@ -791,7 +793,7 @@ function cartSheet(){
 }
 function sumHtml(){
   const t=totals();
-  return `<div><span>সাবটোটাল</span><span>${money(t.sub)}</span></div><div><span>ডেলিভারি চার্জ</span><span>${t.fee===null?'জেলা বাছাই করুন':t.fee===0?'ফ্রি':money(t.fee)}</span></div><div class="tot"><span>মোট</span><span>${money(t.total)}</span></div>`;
+  return `<div><span>সাবটোটাল</span><span>${money(t.sub)}</span></div>${t.discount?`<div><span>প্রোমো ডিসকাউন্ট</span><span>-${money(t.discount)}</span></div>`:''}<div><span>ডেলিভারি চার্জ</span><span>${t.fee===null?'জেলা বাছাই করুন':t.fee===0?'ফ্রি':money(t.fee)}</span></div><div class="tot"><span>মোট</span><span>${money(t.total)}</span></div>`;
 }
 function checkoutSheet(){
   const sh=S.shop,e=ui.errs||{};
@@ -805,6 +807,7 @@ function checkoutSheet(){
   ${f('address','পূর্ণ ঠিকানা',`<textarea class="in${e.address?' invalid':''}" id="f-address" data-f="address" autocomplete="street-address" placeholder="বাসা/রোড নম্বর, এলাকা, কাছাকাছি পরিচিত স্থান">${esc(form.address)}</textarea>`)}
   <div class="fld"><label for="f-note">অর্ডার নোট <small>(ঐচ্ছিক)</small></label><input class="in" id="f-note" data-f="note" placeholder="যেমন: ডেলিভারির আগে কল করবেন" value="${esc(form.note)}"></div>
   <div class="fld"><label>পেমেন্ট</label><div class="pay"><label><input type="radio" name="pay" value="cod" data-f="pay"${form.pay==='cod'?' checked':''}> ক্যাশ অন ডেলিভারি</label>${sh.bkash?`<label><input type="radio" name="pay" value="bkash" data-f="pay"${form.pay==='bkash'?' checked':''}> বিকাশে অগ্রিম পেমেন্ট</label>`:''}${sh.nagad?`<label><input type="radio" name="pay" value="nagad" data-f="pay"${form.pay==='nagad'?' checked':''}> নগদে অগ্রিম পেমেন্ট</label>`:''}</div><div id="trx" hidden></div></div>
+  <div class="fld"><label for="f-promo">প্রোমো কোড <small>(থাকলে)</small></label><div style="display:flex;gap:8px"><input class="in" id="f-promo" data-f="promo" placeholder="প্রোমো কোড লিখুন" value="${esc(form.promo)}" style="flex:1;text-transform:uppercase"><button type="button" class="btn" data-act="apply-promo">Apply</button></div><div class="err" id="e-promo" style="color:var(--ok,#1a7f37)">${form.promoApplied?'প্রোমো কোড প্রয়োগ হয়েছে ✓':''}</div></div>
   <div class="sum" id="sum">${sumHtml()}</div>
   <div class="btns"><button class="btn pri" data-act="review">অর্ডার দেখে কনফার্ম করুন</button><button class="btn ghost" data-act="back">কার্টে ফিরে যান</button></div></div></div>`;
 }
@@ -829,9 +832,9 @@ function buildOrder(){
   const t=totals(),d=new Date(),pad=n=>('0'+n).slice(-2);
   const code=String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.floor(1000+Math.random()*9000);
   const items=co().map(i=>{const p=prod(i.pid),v=vari(p,i.vid);return {code:p.code||'',name:p.name,color:v.name,size:i.size,qty:i.qty,line:p.price*i.qty}});
-  const o={code,items,sub:t.sub,fee:t.fee,total:t.total,name:form.name.trim(),phone:normPhone(form.phone),addr:form.address.trim()+(form.upazila.trim()?', '+form.upazila.trim():'')+', '+form.district};
+  const o={code,items,sub:t.sub,fee:t.fee,discount:t.discount,promo:t.promo,total:t.total,name:form.name.trim(),phone:normPhone(form.phone),addr:form.address.trim()+(form.upazila.trim()?', '+form.upazila.trim():'')+', '+form.district};
   o.itemLines=items.map((i,n)=>`${n+1}) ${i.code?'[কোড: '+i.code+'] ':''}${i.name}${i.color?' ('+i.color+')':''}${i.size?' সাইজ '+i.size:''} × ${i.qty} = ${money(i.line)}`);
-  o.text=[`নতুন অর্ডার #${code}`,`নাম: ${o.name}`,`মোবাইল: ${o.phone}`,`ঠিকানা: ${o.addr}`,'------',...o.itemLines,'------',`সাবটোটাল: ${money(o.sub)}`,`ডেলিভারি চার্জ: ${o.fee===0?'ফ্রি':money(o.fee)}`,`মোট: ${money(o.total)}`,`পেমেন্ট: ${payName()}`].concat(form.note.trim()?['নোট: '+form.note.trim()]:[]).join('\n');
+  o.text=[`নতুন অর্ডার #${code}`,`নাম: ${o.name}`,`মোবাইল: ${o.phone}`,`ঠিকানা: ${o.addr}`,'------',...o.itemLines,'------',`সাবটোটাল: ${money(o.sub)}`,...(o.discount?[`প্রোমো ডিসকাউন্ট (${o.promo}): -${money(o.discount)}`]:[]),`ডেলিভারি চার্জ: ${o.fee===0?'ফ্রি':money(o.fee)}`,`মোট: ${money(o.total)}`,`পেমেন্ট: ${payName()}`].concat(form.note.trim()?['নোট: '+form.note.trim()]:[]).join('\n');
   return o;
 }
 function reviewSheet(){
@@ -839,7 +842,7 @@ function reviewSheet(){
   let h=`<div class="ov" data-act="ov"><div class="sheet" role="dialog" aria-modal="true" aria-label="অর্ডার কনফার্ম" tabindex="-1" data-scroll><button class="x" data-act="close" aria-label="বন্ধ করুন">×</button><h2 class="t">অর্ডার কনফার্ম করুন</h2>${s3(2)}
   <div class="box"><b>${esc(o.name)} · ${esc(bn(o.phone))}</b>${esc(o.addr)}</div>`;
   co().forEach(i=>{h+=itemRow(i,null)});
-  h+=`<div class="sum"><div><span>সাবটোটাল</span><span>${money(o.sub)}</span></div><div><span>ডেলিভারি চার্জ</span><span>${o.fee===0?'ফ্রি':money(o.fee)}</span></div><div class="tot"><span>মোট</span><span>${money(o.total)}</span></div></div>
+  h+=`<div class="sum"><div><span>সাবটোটাল</span><span>${money(o.sub)}</span></div>${o.discount?`<div><span>প্রোমো ডিসকাউন্ট</span><span>-${money(o.discount)}</span></div>`:''}<div><span>ডেলিভারি চার্জ</span><span>${o.fee===0?'ফ্রি':money(o.fee)}</span></div><div class="tot"><span>মোট</span><span>${money(o.total)}</span></div></div>
   <div class="box" style="margin-top:12px"><b>পেমেন্ট</b>${esc(payName())}</div>${form.note.trim()?`<div class="box"><b>নোট</b>${esc(form.note.trim())}</div>`:''}`;
   if(ui.err){
     h+=`<div class="note bad"><b>অর্ডারটি এখনো পাঠানো যায়নি।</b> ${esc(ui.err)}${waNum()?' আপনি চাইলে নিচের বাটনে WhatsApp-এ অর্ডার পাঠাতে পারেন।':''}</div>`;
@@ -1087,6 +1090,7 @@ function act(el,e){
       if(k.length){['name','phone','district','address','trx'].forEach(x=>{const m=$('#e-'+x),i=$('#f-'+x);if(m)m.textContent=ui.errs[x]||'';if(i)i.classList.toggle('invalid',!!ui.errs[x])});const f=['name','phone','district','address','trx'].find(x=>ui.errs[x]);const el2=$('#f-'+f);if(el2){el2.scrollIntoView({block:'center'});el2.focus({preventScroll:true})}break}
       lsSet('rb_form',{name:form.name,phone:form.phone,district:form.district,upazila:form.upazila,address:form.address});
       ui.order=buildOrder();ui.err='';try{if(window.fbq)fbq('track','InitiateCheckout',{value:ui.order.total,currency:'BDT'})}catch(e){}startFraud(ui.order);push('review');break}
+    case 'apply-promo':{const pr=promoOf(form.promo);const m=$('#e-promo');if(pr){form.promoApplied=pr.code;if(m){m.style.color='var(--ok,#1a7f37)';m.textContent='প্রোমো কোড প্রয়োগ হয়েছে ✓'}}else{form.promoApplied='';if(m){m.style.color='var(--bad,#c0392b)';m.textContent='এই প্রোমো কোডটি সঠিক নয় বা মেয়াদ শেষ'}}const s=$('#sum');if(s)s.innerHTML=sumHtml();break}
     case 'confirm':if(ui.sending)break;ui.askConfirm=true;showConfirmPop();break;
     case 'cf-yes':closeConfirmPop();confirmOrder();break;
     case 'cf-no':closeConfirmPop();break;
