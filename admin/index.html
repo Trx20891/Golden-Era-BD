@@ -161,7 +161,7 @@ const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w
 const DEF={name:'Golden Era BD',tagline:'',logo:'',waIcon:'',ogImage:'',favicon:'',brandColor:'#1E3A8A',liquidGlass:true,bottomNav:true,heroEyebrow:'',heroTitle:'',heroSub:'',heroBtn:'',perks:[],marquee:[],about:'',policies:[],copyright:'© {year} Rafid Ahammed. সর্বস্বত্ব সংরক্ষিত।',orderEmail:'',emailjsService:'',emailjsTemplate:'',emailjsKey:'',contactEmail:'',phone:'',whatsapp:'',facebook:'',address:'',bkash:'',nagad:'',feeIn:60,feeOut:120,freeOver:0,adsOn:true};
 const ADEF=[{slot:'shop',on:true,key:'6c3cae0a7cb30d50b442c30612a69f60',w:320,h:50,src:'https://bauval.org/22/6c3cae0a7cb30d50b442c30612a69f60'},{slot:'how',on:true,key:'26b50f4e4930795e240ffdf00485ffe3',w:320,h:50,src:'https://bauval.org/22/26b50f4e4930795e240ffdf00485ffe3'}];
 const SLOTS={shop:['Ad 1','Under the product list'],how:['Ad 2','Under "How to order", above the footer']};
-const PAGES=[['dash','Dashboard'],['products','Products'],['orders','Orders'],['cats','Categories'],['events','Event collections'],['ads','Ads'],['site','Website & footer'],['contact','Contact & orders'],['help','Help']];
+const PAGES=[['dash','Dashboard'],['products','Products'],['orders','Orders'],['cats','Categories'],['events','Event collections'],['promos','Promo codes'],['ads','Ads'],['site','Website & footer'],['contact','Contact & orders'],['help','Help']];
 
 let CFG=null,S=null,SHA=null;
 const pending={},previews={};
@@ -498,7 +498,7 @@ function render(){
   <main><div class="status ${ui.status?ui.status.t:''}" id="status"${ui.status?'':' hidden'}>${esc(ui.status?ui.status.m:'')}</div><div id="page">${pageHtml()}</div></main></div></div>`;
   paintBar();
 }
-const pageHtml=()=>({dash:pDash,products:pProducts,orders:pOrders,cats:pCats,events:pEvents,ads:pAds,site:pSite,contact:pContact,help:pHelp}[ui.page]||pDash)();
+const pageHtml=()=>({dash:pDash,products:pProducts,orders:pOrders,cats:pCats,events:pEvents,promos:pPromos,ads:pAds,site:pSite,contact:pContact,help:pHelp}[ui.page]||pDash)();
 function repage(){const p=$('#page');if(p)p.innerHTML=pageHtml()}
 
 /* ---------- pages ---------- */
@@ -538,6 +538,13 @@ function pEvents(){
   ${S.events.map((e,i)=>`<div class="cat"><div class="er"><input type="color" data-e="${e.id}" data-f="color" value="${esc(e.color||'#243B7A')}" aria-label="Card color"><input class="in" data-e="${e.id}" data-f="name" value="${esc(e.name)}" aria-label="Collection name"></div>
   <div class="crow" style="margin-top:10px"><label class="chk"><input type="checkbox" data-e="${e.id}" data-f="active"${e.active!==false?' checked':''}> Show on website <small>(${S.products.filter(p=>p.events.includes(e.id)).length} products)</small></label><div class="acts"><button class="btn sm" data-act="emv" data-id="${e.id}" data-d="-1"${i===0?' disabled':''} aria-label="Move up">↑</button><button class="btn sm" data-act="emv" data-id="${e.id}" data-d="1"${i===S.events.length-1?' disabled':''} aria-label="Move down">↓</button><button class="btn sm bad" data-act="edel" data-id="${e.id}">${ui.confirm==='e'+e.id?'Click again':'Delete'}</button></div></div></div>`).join('')||'<div class="card hint">No collections yet.</div>'}
   <div class="card"><h2>Add a collection</h2><div class="addrow"><input class="in" id="ne" placeholder="e.g. Eid Collection"><button class="btn pri" data-act="eadd">Add collection</button></div></div>`;
+}
+function pPromos(){
+  const list=S.shop.promos||(S.shop.promos=[]);
+  return `<h2 style="font-size:22px;margin-top:16px">Promo codes</h2><p class="hint">Customers apply a promo code at checkout and get a discount. The discount percent is never shown on the website. Set an expiry date to stop a code automatically. Remember to press <b>Save changes</b>.</p>
+  ${list.map((p,i)=>`<div class="cat"><div class="g3"><div><label>Code</label><input class="in" data-pr="${i}" data-f="code" value="${esc(p.code||'')}" style="text-transform:uppercase"></div><div><label>Discount (%)</label><input class="in" data-pr="${i}" data-f="percent" type="number" min="0" max="100" value="${esc(p.percent??'')}"></div><div><label>Expiry date</label><input class="in" data-pr="${i}" data-f="expires" type="date" value="${esc(p.expires||'')}"></div></div>
+  <div class="crow" style="margin-top:10px"><label class="chk"><input type="checkbox" data-pr="${i}" data-f="active"${p.active!==false?' checked':''}> Active</label><div class="acts"><button class="btn sm bad" data-act="prdel" data-id="${i}">${ui.confirm==='pr'+i?'Click again':'Delete'}</button></div></div></div>`).join('')||'<div class="card hint">No promo codes yet.</div>'}
+  <div class="card"><button class="btn pri" data-act="pradd">Add promo code</button></div>`;
 }
 function pAds(){
   const sh=S.shop,all=sh.adsOn!==false;
@@ -783,6 +790,8 @@ document.addEventListener('click',async e=>{
     case 'sdel':{const s=el.dataset.s;if(ui.confirm==='s'+s){S.products.forEach(p=>{if(p.sub===s)p.sub=''});catOf(id).subs=catOf(id).subs.filter(x=>x.id!==s);ui.confirm='';markDirty()}else ui.confirm='s'+s;repage();break}
     case 'eadd':{const i=$('#ne'),v=i.value.trim();if(!v)break;S.events.push({id:'e'+uid(),name:v,color:'#243B7A',active:false});markDirty();repage();break}
     case 'emv':if(fixed(S.events,S.events.findIndex(x=>x.id===id),d)){markDirty();repage()}break;
+    case 'pradd':{(S.shop.promos=S.shop.promos||[]).push({code:'',percent:0,expires:'',active:true});markDirty();repage();break}
+    case 'prdel':if(ui.confirm==='pr'+id){S.shop.promos.splice(+id,1);ui.confirm='';markDirty()}else ui.confirm='pr'+id;repage();break;
     case 'edel':if(ui.confirm==='e'+id){S.products.forEach(p=>{p.events=p.events.filter(x=>x!==id)});S.events=S.events.filter(x=>x.id!==id);ui.confirm='';markDirty()}else ui.confirm='e'+id;repage();break;
   }
 });
@@ -837,6 +846,11 @@ function onField(e){
     const c=catOf(el.dataset.c);if(!c)return;
     if(el.dataset.s){c.subs.find(s=>s.id===el.dataset.s).name=el.value}
     else if(el.dataset.f==='visible')c.visible=el.checked;else c.name=el.value;
+    markDirty();return;
+  }
+  if(el.dataset.pr!==undefined&&el.dataset.pr!==''){
+    const pr=(S.shop.promos||[])[+el.dataset.pr];if(!pr)return;const f=el.dataset.f;
+    if(f==='active')pr.active=el.checked;else if(f==='percent')pr.percent=num(el.value);else pr[f]=el.value.trim();
     markDirty();return;
   }
   if(el.dataset.e){
