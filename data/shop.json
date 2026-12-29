@@ -186,12 +186,6 @@
  ],
  "events": [
   {
-   "id": "e-winter",
-   "name": "শীতের কালেকশন",
-   "color": "#ff0000",
-   "active": true
-  },
-  {
    "id": "e-eid",
    "name": "ঈদ কালেকশন",
    "color": "#0E7C66",
@@ -4600,9 +4594,7 @@
    "name": "Premium Padding Vest Jacket",
    "cat": "c-boys",
    "sub": "s-jacket",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 1200,
    "old": 1890,
    "sizes": [
@@ -4635,9 +4627,7 @@
    "name": "Premium Padding Vest Jacket",
    "cat": "c-boys",
    "sub": "s-jacket",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 1200,
    "old": 1890,
    "sizes": [
@@ -5591,9 +5581,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5624,9 +5612,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5657,9 +5643,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5690,9 +5674,7 @@
    "name": "Sleeve T-Shirt and Trouser Set ",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5723,9 +5705,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5756,9 +5736,7 @@
    "name": "Sleeve T-Shirt and Trouser Set ",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5789,9 +5767,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5822,9 +5798,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5855,9 +5829,7 @@
    "name": "Sleeve T-Shirt and Trouser Set ",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5888,9 +5860,7 @@
    "name": "Sleeve T-Shirt and Trouser Set ",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5921,9 +5891,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5954,9 +5922,7 @@
    "name": "Sleeve T-Shirt and Trouser Set ",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -5987,9 +5953,7 @@
    "name": "Sleeve T-Shirt and Trouser Set ",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -6020,9 +5984,7 @@
    "name": "Sleeve T-Shirt and Trouser Set ",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -6053,9 +6015,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -6086,9 +6046,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -6119,9 +6077,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -6152,9 +6108,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -6185,9 +6139,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -6218,9 +6170,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -6251,9 +6201,7 @@
    "name": "Sleeve T-Shirt and Trouser Set",
    "cat": "c-boys",
    "sub": "sumq9qj",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 790,
    "old": 1230,
    "sizes": [
@@ -8823,9 +8771,7 @@
    "name": "Denim Shirt",
    "cat": "c-boys",
    "sub": "stgrj4f",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 850,
    "old": 1225,
    "sizes": [
@@ -11741,9 +11687,7 @@
    "name": "Chinese Winter Shacket Jacket",
    "cat": "c-boys",
    "sub": "s-jacket",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 1500,
    "old": 2200,
    "sizes": [
@@ -11927,9 +11871,7 @@
    "name": "Kids Sherpa Padding Jacket",
    "cat": "c-kids",
    "sub": "k-boy",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 950,
    "old": 1300,
    "sizes": [
@@ -12002,9 +11944,7 @@
    "name": "Kids Sherpa Padding Jacket",
    "cat": "c-kids",
    "sub": "k-girl",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 950,
    "old": 1300,
    "sizes": [
@@ -12110,9 +12050,7 @@
    "name": "Export Quality Winter Jacket",
    "cat": "c-boys",
    "sub": "s-jacket",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 1350,
    "old": 2100,
    "sizes": [
@@ -12265,9 +12203,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -12334,9 +12270,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -12403,9 +12337,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -12472,9 +12404,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12505,9 +12435,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12538,9 +12466,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12571,9 +12497,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12604,9 +12528,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12637,9 +12559,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12670,9 +12590,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12703,9 +12621,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12736,9 +12652,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12769,9 +12683,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 550,
    "old": 999,
    "sizes": [
@@ -12802,9 +12714,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -12871,9 +12781,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -12940,9 +12848,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -13009,9 +12915,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -13078,9 +12982,7 @@
    "name": "Premium Sweatshirt (copy)",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -13139,9 +13041,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -13200,9 +13100,7 @@
    "name": "Premium Sweatshirt",
    "cat": "c-boys",
    "sub": "s-sweat",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 999,
    "sizes": [
@@ -13342,9 +13240,7 @@
    "name": "Kids Hoodie Set",
    "cat": "c-kids",
    "sub": "k-girl",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 1000,
    "sizes": [
@@ -13404,9 +13300,7 @@
    "name": "Kids Hoodie Set",
    "cat": "c-kids",
    "sub": "k-girl",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 1000,
    "sizes": [
@@ -13466,9 +13360,7 @@
    "name": "Kids Hoodie Set",
    "cat": "c-kids",
    "sub": "k-girl",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 1000,
    "sizes": [
@@ -13525,9 +13417,7 @@
    "name": "Kids Hoodie Set",
    "cat": "c-kids",
    "sub": "k-girl",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 1000,
    "sizes": [
@@ -13587,9 +13477,7 @@
    "name": "Kids Hoodie Set (copy)",
    "cat": "c-kids",
    "sub": "k-girl",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 1000,
    "sizes": [
@@ -13631,9 +13519,7 @@
    "name": "Kids Hoodie Set",
    "cat": "c-kids",
    "sub": "k-girl",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 1000,
    "sizes": [
@@ -13675,9 +13561,7 @@
    "name": "Kids Hoodie Set",
    "cat": "c-kids",
    "sub": "k-girl",
-   "events": [
-    "e-winter"
-   ],
+   "events": [],
    "price": 650,
    "old": 1000,
    "sizes": [
